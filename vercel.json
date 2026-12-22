@@ -1,13 +1,14 @@
 {
-  "functions": {
-    "api/index.py": {
-      "includeFiles": "{templates/**,public/**}"
-    }
-  },
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/api/(.*)",
       "destination": "/api/index"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
