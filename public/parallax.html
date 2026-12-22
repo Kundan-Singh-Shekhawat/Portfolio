@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PARALLAX — Kundan Singh Shekhawat | Python Full-Stack Developer</title>
+<meta name="description" content="Python full-stack developer and B.Tech (CSE, AI &amp; ML) student building REST APIs, React frontends, and ML inference services with FastAPI, Docker, and AWS EC2.">
+<meta property="og:title" content="PARALLAX — Kundan Singh Shekhawat">
+<meta property="og:description" content="Python full-stack developer building REST APIs, React frontends, and ML inference services that ship to production.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='700' font-size='30' fill='%23ffffff'%3EKS%3C/text%3E%3C/svg%3E">
+<script>
+(function(r){try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&typeof r.animate==="function"){r.classList.add("px-intro");window.__pxFailsafe=setTimeout(function(){r.classList.remove("px-intro")},4000)}}catch(e){}})(document.documentElement);
+</script>
+<style>
+@font-face{font-family:"PX Mono";font-weight:400;font-display:block;src:url(https://fonts.gstatic.com/s/robotomono/v31/L0xuDF4xlVMF-BfR8bXMIhJHg45mwgGEFl0_3vq_ROW4AJi8SJQt.woff2) format("woff2")}
+@font-face{font-family:"PX Mono";font-weight:500;font-display:block;src:url(https://fonts.gstatic.com/s/robotomono/v31/L0xuDF4xlVMF-BfR8bXMIhJHg45mwgGEFl0_7Pq_ROW4AJi8SJQt.woff2) format("woff2")}
+@font-face{font-family:"PX Sans";font-weight:400;font-display:block;src:url(https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2) format("woff2")}
+@font-face{font-family:"PX Sans";font-weight:700;font-display:block;src:url(https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYAZ9hiJ-Ek-_EeA.woff2) format("woff2")}
+
+:root{
+  --bg:#3a5462;
+  --bg-deep:#2d434f;
+  --ink:#ffffff;
+  --ink-muted:rgba(255,255,255,.78);
+  --ink-soft:rgba(255,255,255,.58);
+  --panel:#000000;
+  --paper:#f4f5f6;
+  --paper-ink:#0b0c0d;
+  --paper-muted:#4a5359;
+  --paper-line:rgba(11,12,13,.16);
+  --ring:rgba(255,255,255,.5);
+  --line-dark:rgba(255,255,255,.22);
+  --line-black:rgba(255,255,255,.18);
+  --vw:100vw; --vh:100vh;
+  --sc:max(calc(var(--vw) / 1280), calc(var(--vh) / 800));
+  --u:clamp(.72px, min(calc(var(--vw) / 1280), calc(var(--vh) / 800)), 3px);
+  --mono:"PX Mono","Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"PX Sans",Inter,"Helvetica Neue",Arial,system-ui,sans-serif;
+  --ease-expo:cubic-bezier(.16,1,.3,1);
+  --ease-panel:cubic-bezier(.77,0,.18,1);
+  --ease-soft:cubic-bezier(.25,1,.5,1);
+  --gutter:clamp(20px,4vw,56px);
+  --maxw:1360px;
+}
+@supports (height:100dvh){ :root{ --vh:100dvh; } }
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:76px;
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:geometricPrecision;
+  overflow-x:clip;
+}
+body{
+  position:relative;
+  width:100%;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  overflow-x:clip;
+}
+a{color:inherit}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
+.band--paper a:focus-visible,.band--paper button:focus-visible,.band--paper input:focus-visible,.band--paper textarea:focus-visible{
+  outline-color:#000;
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Skip link */
+.skip-link{
+  position:fixed;left:16px;top:-64px;z-index:200;
+  background:#000;color:#fff;padding:12px 18px;
+  font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  text-decoration:none;border:1px solid #fff;transition:top .2s var(--ease-expo);
+}
+.skip-link:focus{top:16px}
+
+/* =====================================================================
+   HERO — Exact PARALLAX 1280×800 full-viewport stage
+   ===================================================================== */
+.stage{
+  position:relative;
+  width:100%;
+  height:var(--vh);
+  min-height:560px;
+  overflow:hidden;
+  background:var(--bg);
+}
+.scene{
+  position:absolute;left:50%;top:50%;
+  width:calc(1280 * var(--sc));height:calc(800 * var(--sc));
+  transform:translate(-50%,-50%);
+}
+.scene>img,.scene>svg{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+}
+.scene>.portrait-disc{
+  position:absolute;
+  left:calc(637.4 * var(--sc));
+  top:calc(381.3 * var(--sc));
+  width:calc(476 * var(--sc));
+  height:calc(476 * var(--sc));
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  overflow:hidden;
+  background:#2f4551;
+}
+.scene>.portrait-disc>img.hero-portrait{
+  position:absolute;
+  left:calc(50% - 8 * var(--sc));
+  top:calc(18 * var(--sc));
+  width:auto;
+  height:calc(612 * var(--sc));
+  max-width:none;
+  transform:translateX(-50%);
+  object-fit:contain;
+  object-position:center top;
+  display:block;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.rings{will-change:transform}
+.rings path{fill:none;stroke:var(--ring);stroke-width:1;stroke-linecap:butt}
+.title{
+  position:absolute;left:0;width:calc(635 * 2 * var(--sc));top:calc(378 * var(--sc));
+  font:400 calc(46 * var(--sc))/1 var(--sans);
+  font-kerning:none;letter-spacing:-0.01em;color:var(--ink);
+  text-align:center;white-space:nowrap;
+  will-change:transform;
+}
+.title span{display:inline-block;margin-left:calc(var(--k,0) * var(--sc))}
+.ui{position:absolute;inset:0;pointer-events:none;z-index:3}
+.ui>*{pointer-events:auto}
+.copy{
+  position:absolute;
+  font:400 calc(14 * var(--u))/calc(17.5 * var(--u)) var(--mono);
+  letter-spacing:-0.025em;color:var(--ink);
+  text-transform:uppercase;white-space:nowrap;
+}
+.copy--tl{left:calc(34.5 * var(--u));top:calc(46.6 * var(--u))}
+.copy--tr{right:calc(45 * var(--u));top:calc(39 * var(--u));text-align:right}
+.copy--bl{left:calc(34.5 * var(--u));bottom:calc(39.5 * var(--u))}
+.copy--br{right:calc(45 * var(--u));bottom:calc(39.5 * var(--u));text-align:right}
+.nav{
+  position:absolute;top:calc(29.5 * var(--u));left:calc(50% - 5 * var(--u));
+  transform:translateX(-50%);
+  width:calc(300.5 * var(--u));height:calc(53.7 * var(--u));
+  background:var(--panel);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 calc(15 * var(--u)) 0 calc(9 * var(--u));
+}
+.logo{
+  display:block;color:var(--ink);text-decoration:none;
+  font:700 calc(32 * var(--u))/1 var(--sans);
+  letter-spacing:-0.03em;
+  transform:translateY(0);
+}
+.menu{
+  position:relative;
+  width:calc(17 * var(--u));height:calc(8.3 * var(--u));
+  background:none;border:0;cursor:pointer;
+  transform:translateY(calc(-0.5 * var(--u)));
+}
+.menu::after{
+  content:"";position:absolute;inset:-14px;
+}
+.menu-bar{
+  position:absolute;left:0;right:0;
+  height:max(1px,calc(1 * var(--u)));
+  background:var(--ink);
+  transition:transform .35s var(--ease-expo),opacity .25s var(--ease-expo);
+}
+.menu-bar--top{top:0}
+.menu-bar--bot{bottom:0}
+.menu[aria-expanded="true"] .menu-bar--top{top:50%;transform:translateY(-50%) rotate(45deg)}
+.menu[aria-expanded="true"] .menu-bar--bot{bottom:50%;transform:translateY(50%) rotate(-45deg)}
+.ctas{
+  position:absolute;left:calc(35 * var(--u));bottom:calc(98 * var(--u));
+  display:flex;flex-direction:column;gap:calc(9 * var(--u));
+}
+.btn{
+  display:flex;align-items:center;justify-content:center;
+  width:calc(142.4 * var(--u));height:calc(45 * var(--u));
+  background:var(--panel);color:var(--ink);text-decoration:none;
+  font:400 calc(14 * var(--u))/1 var(--mono);
+  letter-spacing:-0.025em;text-transform:uppercase;white-space:nowrap;
+  padding-top:calc(0.5 * 2 * var(--u));
+  transition:background .2s var(--ease-soft),color .2s var(--ease-soft),transform .2s var(--ease-soft);
+}
+.btn:hover{background:var(--ink);color:var(--panel)}
+.btn:active{transform:scale(.98)}
+
+/* Scroll cue at bottom center of hero */
+.scroll-cue{
+  position:absolute;left:50%;bottom:calc(39.5 * var(--u));
+  transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;
+  color:rgba(255,255,255,.92);
+  text-shadow:0 1px 10px rgba(0,0,0,.45);
+  text-decoration:none;
+  font:400 calc(11 * var(--u))/1 var(--mono);
+  letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+  transition:color .25s var(--ease-soft);
+}
+.scroll-cue:hover{color:#fff}
+.scroll-cue svg{width:calc(12 * var(--u));height:calc(12 * var(--u));display:block;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));transition:transform .35s var(--ease-expo)}
+.scroll-cue:hover svg{transform:translateY(3px)}
+
+/* Intro initial states */
+.ln{display:block}
+.ln>span{display:inline-block}
+.px-intro .rings path{stroke-dasharray:0 100000}
+.px-intro .title{overflow:hidden}
+.px-intro .title span{translate:0 105%}
+.px-intro .ln{overflow:hidden}
+.px-intro .ln>span{translate:0 105%}
+.px-intro .nav{clip-path:inset(0 50% 0 50%)}
+.px-intro .logo,.px-intro .menu,.px-intro .scroll-cue{opacity:0}
+.px-intro .btn{clip-path:inset(0 100% 0 0)}
+.px-intro .lbl{opacity:0}
+
+@media (orientation:portrait) and (min-width:561px){ :root{ --u:clamp(.72px, calc(var(--vw) / 860), 1.6px); } }
+@media (max-width:560px){
+  :root{ --u:clamp(.72px, calc(var(--vw) / 470), 1px); }
+  .nav{left:calc(20 * var(--u));right:calc(20 * var(--u));width:auto;transform:none;top:calc(20 * var(--u))}
+  .copy--tl{left:calc(20 * var(--u));top:calc(96 * var(--u))}
+  .copy--tr{right:calc(20 * var(--u));top:calc(96 * var(--u))}
+  .copy--bl{left:calc(20 * var(--u));bottom:calc(24 * var(--u))}
+  .ctas{left:calc(20 * var(--u));bottom:calc(76 * var(--u))}
+  .copy--br{right:calc(20 * var(--u));bottom:calc(24 * var(--u))}
+  .scroll-cue{display:none}
+}
+
+/* =====================================================================
+   FLOATING STICKY BAR (shown after scrolling past hero)
+   ===================================================================== */
+.sticky-bar{
+  position:fixed;left:50%;top:20px;z-index:80;
+  transform:translate(-50%,-140%);
+  opacity:0;
+  pointer-events:none;
+  background:#000;color:#fff;
+  display:flex;align-items:center;gap:28px;
+  height:52px;padding:0 18px 0 16px;
+  border:1px solid rgba(255,255,255,.16);
+  transition:transform .5s var(--ease-expo),opacity .35s var(--ease-expo);
+  max-width:calc(100vw - 24px);
+}
+.sticky-bar.is-visible{
+  transform:translate(-50%,0);
+  opacity:1;
+  pointer-events:auto;
+}
+.sticky-logo{
+  font:700 20px/1 var(--sans);letter-spacing:-0.03em;
+  text-decoration:none;color:#fff;white-space:nowrap;
+  transform:translateY(0);
+}
+.sticky-links{
+  display:flex;align-items:center;gap:20px;
+}
+.sticky-links a{
+  font:400 12px/1 var(--mono);letter-spacing:.03em;text-transform:uppercase;
+  text-decoration:none;color:rgba(255,255,255,.72);
+  padding:6px 0;position:relative;white-space:nowrap;
+  transition:color .25s var(--ease-soft);
+}
+.sticky-links a:hover,.sticky-links a.is-active{color:#fff}
+.sticky-links a.is-active::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff;
+}
+.sticky-menu{
+  position:relative;width:18px;height:9px;background:none;border:0;cursor:pointer;flex:none;
+}
+.sticky-menu::after{content:"";position:absolute;inset:-14px}
+.sticky-menu span{
+  position:absolute;left:0;right:0;height:1px;background:#fff;
+}
+.sticky-menu span:first-child{top:0}
+.sticky-menu span:last-child{bottom:0}
+@media (max-width:680px){
+  .sticky-links{display:none}
+  .sticky-bar{left:16px;right:16px;transform:translate(0,-140%);justify-content:space-between;width:auto}
+  .sticky-bar.is-visible{transform:translate(0,0)}
+}
+
+/* =====================================================================
+   FULL-SCREEN MENU DRAWER
+   ===================================================================== */
+.menu-drawer{
+  position:fixed;inset:0;z-index:120;
+  background:#000;color:#fff;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(24px,4vw,44px) var(--gutter);
+  clip-path:inset(0 0 100% 0);
+  visibility:hidden;
+  transition:clip-path .55s var(--ease-panel),visibility 0s linear .55s;
+  overflow-y:auto;
+}
+.menu-drawer.is-open{
+  clip-path:inset(0 0 0 0);
+  visibility:visible;
+  transition:clip-path .55s var(--ease-panel),visibility 0s linear 0s;
+}
+.drawer-top{
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line-black);
+  padding-bottom:20px;
+}
+.drawer-brand{
+  display:flex;align-items:baseline;gap:14px;
+  text-decoration:none;color:#fff;
+}
+.drawer-brand strong{font:700 32px/1 var(--sans);letter-spacing:-0.02em}
+.drawer-brand span{font:400 12px/1 var(--mono);color:var(--ink-muted);text-transform:uppercase;letter-spacing:.05em}
+.drawer-close{
+  display:inline-flex;align-items:center;gap:10px;
+  background:none;border:1px solid var(--line-dark);color:#fff;
+  padding:10px 16px;cursor:pointer;min-height:44px;
+  font:400 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  transition:background .2s var(--ease-soft),color .2s var(--ease-soft);
+}
+.drawer-close:hover{background:#fff;color:#000}
+.drawer-grid{
+  display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(32px,6vw,96px);
+  align-items:end;padding:clamp(32px,5vh,64px) 0;
+}
+.drawer-nav{list-style:none;display:flex;flex-direction:column}
+.drawer-nav li{
+  border-bottom:1px solid var(--line-black);
+  overflow:hidden;
+}
+.drawer-nav a{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  padding:clamp(14px,2.2vh,22px) 0;
+  text-decoration:none;color:#fff;
+  transform:translateY(24px);opacity:0;
+  transition:transform .55s var(--ease-expo),opacity .45s var(--ease-expo),padding-left .35s var(--ease-expo),color .25s;
+}
+.menu-drawer.is-open .drawer-nav a{transform:translateY(0);opacity:1}
+.menu-drawer.is-open .drawer-nav li:nth-child(1) a{transition-delay:.12s}
+.menu-drawer.is-open .drawer-nav li:nth-child(2) a{transition-delay:.17s}
+.menu-drawer.is-open .drawer-nav li:nth-child(3) a{transition-delay:.22s}
+.menu-drawer.is-open .drawer-nav li:nth-child(4) a{transition-delay:.27s}
+.menu-drawer.is-open .drawer-nav li:nth-child(5) a{transition-delay:.32s}
+.menu-drawer.is-open .drawer-nav li:nth-child(6) a{transition-delay:.37s}
+.drawer-nav a:hover{padding-left:14px;color:rgba(255,255,255,.78)}
+.drawer-num{font:400 12px/1 var(--mono);color:var(--ink-muted);letter-spacing:.05em}
+.drawer-label{font:400 clamp(28px,4.5vw,56px)/1.05 var(--sans);letter-spacing:-0.03em;margin-right:auto}
+.drawer-arrow{font:400 18px/1 var(--mono);color:var(--ink-muted)}
+.drawer-meta{
+  display:flex;flex-direction:column;gap:24px;
+  font:400 13px/1.6 var(--mono);color:var(--ink-muted);
+}
+.drawer-meta-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;display:block}
+.drawer-meta a{text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.32);padding-bottom:2px;transition:border-color .2s}
+.drawer-meta a:hover{border-color:#fff}
+.drawer-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+  border-top:1px solid var(--line-black);padding-top:20px;
+  font:400 12px/1.4 var(--mono);color:var(--ink-muted);text-transform:uppercase;letter-spacing:.04em;
+}
+.drawer-links{display:flex;flex-wrap:wrap;gap:20px}
+.drawer-links a{text-decoration:none;color:#fff;transition:opacity .2s}
+.drawer-links a:hover{opacity:.72}
+@media (max-width:860px){
+  .drawer-grid{grid-template-columns:1fr;gap:36px}
+}
+
+/* =====================================================================
+   SHARED EDITORIAL BAND SYSTEM
+   ===================================================================== */
+.band{position:relative;width:100%;padding:clamp(92px,9.5vw,136px) var(--gutter) clamp(72px,9vw,132px);scroll-margin-top:0}
+.band--black{background:#000;color:#fff}
+.band--slate{background:var(--bg);color:#fff}
+.band--paper{background:var(--paper);color:var(--paper-ink)}
+.wrap{max-width:var(--maxw);margin:0 auto;width:100%}
+
+.sec-head{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+  gap:24px;padding-bottom:clamp(24px,3vw,36px);
+  border-bottom:1px solid currentColor;
+  margin-bottom:clamp(36px,5vw,64px);
+}
+.band--black .sec-head,.band--slate .sec-head{border-bottom-color:var(--line-dark)}
+.band--paper .sec-head{border-bottom-color:var(--paper-line)}
+.kicker{
+  display:flex;align-items:center;gap:12px;
+  font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:16px;
+}
+.band--black .kicker,.band--slate .kicker{color:var(--ink-muted)}
+.band--paper .kicker{color:var(--paper-muted)}
+.kicker-dot{width:8px;height:8px;background:currentColor;display:inline-block}
+.h2{
+  font:400 clamp(34px,5vw,60px)/1.02 var(--sans);
+  letter-spacing:-0.035em;text-wrap:balance;
+}
+.sec-note{
+  max-width:440px;
+  font:400 15px/1.6 var(--sans);text-wrap:pretty;
+}
+.band--black .sec-note,.band--slate .sec-note{color:var(--ink-muted)}
+.band--paper .sec-note{color:var(--paper-muted)}
+
+/* Scroll reveal helper */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .7s var(--ease-expo),transform .75s var(--ease-expo);
+}
+.reveal.is-in{opacity:1;transform:translateY(0)}
+
+/* =====================================================================
+   SECTION 01 — MANIFESTO / TAGLINE REVEAL + STATS
+   ===================================================================== */
+.manifesto-copy{
+  font:400 clamp(28px,4.4vw,56px)/1.14 var(--sans);
+  letter-spacing:-0.03em;
+  max-width:1060px;
+  margin-bottom:clamp(48px,7vw,92px);
+  text-wrap:balance;
+}
+.manifesto-word{
+  display:inline;
+  color:rgba(255,255,255,.26);
+  transition:color .6s var(--ease-expo);
+}
+.manifesto-word.is-lit{color:#ffffff}
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line-black);
+  border-bottom:1px solid var(--line-black);
+}
+.stat-cell{
+  padding:clamp(24px,3vw,40px) clamp(16px,2.5vw,32px);
+  display:flex;flex-direction:column;gap:10px;
+}
+.stat-cell:not(:last-child){border-right:1px solid var(--line-black)}
+.stat-num{
+  font:400 clamp(44px,6vw,78px)/1 var(--sans);
+  letter-spacing:-0.04em;
+  font-variant-numeric:tabular-nums;
+}
+.stat-label{
+  font:400 12px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ink-muted);
+}
+.stat-sub{
+  font:400 13px/1.5 var(--sans);color:rgba(255,255,255,.68);max-width:280px;
+}
+@media (max-width:720px){
+  .stats-row{grid-template-columns:1fr}
+  .stat-cell:not(:last-child){border-right:0;border-bottom:1px solid var(--line-black)}
+}
+
+/* =====================================================================
+   SECTION 02 — FEATURED PROJECT (MALICIOUS LINK DETECTOR)
+   ===================================================================== */
+.featured-grid{
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(32px,5vw,72px);
+  align-items:start;
+}
+.monograph-plate{
+  position:relative;
+  background:#000;
+  border:1px solid var(--line-dark);
+  padding:clamp(20px,3vw,32px);
+  display:flex;flex-direction:column;gap:24px;
+}
+.plate-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font:400 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-muted);
+  border-bottom:1px solid var(--line-black);
+  padding-bottom:14px;
+}
+.plate-svg{
+  width:100%;aspect-ratio:16/10;display:block;
+}
+.sim-box{
+  border-top:1px solid var(--line-black);
+  padding-top:20px;
+  display:flex;flex-direction:column;gap:16px;
+}
+.sim-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  font:400 11px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;
+}
+.sim-tag{color:var(--ink-muted)}
+.sim-badge{
+  padding:5px 10px;border:1px solid rgba(255,255,255,.42);color:#fff;
+  font:500 11px/1 var(--mono);letter-spacing:.06em;
+  transition:background .25s var(--ease-soft),color .25s var(--ease-soft),border-color .25s;
+}
+.sim-badge.is-block{background:#fff;color:#000;border-color:#fff}
+.sim-controls{
+  display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
+}
+.sim-slider{
+  -webkit-appearance:none;appearance:none;width:100%;height:2px;
+  background:rgba(255,255,255,.32);cursor:pointer;outline:none;
+}
+.sim-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:16px;height:16px;
+  background:#fff;border:0;border-radius:0;cursor:pointer;
+}
+.sim-slider::-moz-range-thumb{
+  width:16px;height:16px;background:#fff;border:0;border-radius:0;cursor:pointer;
+}
+.sim-val{
+  font:500 14px/1 var(--mono);font-variant-numeric:tabular-nums;min-width:128px;text-align:right;
+}
+.sim-samples{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.sim-sample{
+  border:1px solid var(--line-black);padding:10px 12px;
+  display:flex;flex-direction:column;gap:6px;
+  background:rgba(255,255,255,.02);
+}
+.sim-sample-url{font:400 11px/1.3 var(--mono);color:var(--ink-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sim-sample-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font:500 11px/1 var(--mono);font-variant-numeric:tabular-nums}
+.sim-decision{padding:3px 6px;border:1px solid rgba(255,255,255,.28);font-size:10px;letter-spacing:.05em}
+.sim-decision.is-malicious{background:#fff;color:#000;border-color:#fff}
+.sim-note{font:400 11px/1.5 var(--mono);color:var(--ink-soft)}
+
+.featured-info{display:flex;flex-direction:column;gap:24px}
+.featured-idx{font:400 12px/1 var(--mono);letter-spacing:.06em;color:var(--ink-muted);text-transform:uppercase}
+.featured-title{font:400 clamp(30px,3.8vw,48px)/1.06 var(--sans);letter-spacing:-0.03em;text-wrap:balance}
+.featured-summary{font:400 16px/1.62 var(--sans);color:rgba(255,255,255,.88);text-wrap:pretty}
+.spec-block{border-top:1px solid var(--line-dark);padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.spec-label{font:400 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-muted)}
+.spec-text{font:400 14px/1.6 var(--sans);color:rgba(255,255,255,.86);text-wrap:pretty}
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.feature-list li{
+  display:grid;grid-template-columns:18px 1fr;gap:10px;
+  font:400 14px/1.55 var(--sans);color:rgba(255,255,255,.86);
+}
+.feature-list li::before{
+  content:"—";font-family:var(--mono);color:var(--ink-soft);
+}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px}
+.mono-tag{
+  font:400 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  border:1px solid var(--line-dark);padding:7px 10px;color:#fff;
+}
+.action-row{display:flex;flex-wrap:wrap;gap:12px;padding-top:6px}
+.ui-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:46px;padding:12px 22px;
+  background:#000;color:#fff;border:1px solid #000;
+  text-decoration:none;cursor:pointer;
+  font:400 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  transition:background .2s var(--ease-soft),color .2s var(--ease-soft),border-color .2s,transform .2s;
+}
+.ui-btn:hover{background:#fff;color:#000;border-color:#fff}
+.ui-btn:active{transform:scale(.98)}
+.ui-btn--ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.ui-btn--ghost:hover{background:#fff;color:#000;border-color:#fff}
+.band--paper .ui-btn--ghost{border-color:rgba(11,12,13,.35);color:var(--paper-ink)}
+.band--paper .ui-btn--ghost:hover{background:#000;color:#fff;border-color:#000}
+
+@media (max-width:980px){
+  .featured-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .sim-samples{grid-template-columns:1fr}
+}
+
+/* =====================================================================
+   SECTION 03 — PROJECT ARCHIVE / INDEX (PAPER BAND)
+   ===================================================================== */
+.filter-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:16px;margin-bottom:clamp(28px,4vw,44px);
+}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{
+  background:transparent;border:1px solid var(--paper-line);
+  color:var(--paper-ink);cursor:pointer;min-height:40px;padding:0 16px;
+  font:400 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  transition:background .2s var(--ease-soft),color .2s var(--ease-soft),border-color .2s;
+}
+.filter-btn:hover{border-color:#000}
+.filter-btn.is-active{background:#000;color:#fff;border-color:#000}
+.filter-count{font:400 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--paper-muted)}
+
+.archive-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:clamp(20px,3vw,32px);
+}
+.proj-card{
+  display:flex;flex-direction:column;
+  background:#fff;
+  border:1px solid var(--paper-line);
+  transition:border-color .3s var(--ease-soft),transform .4s var(--ease-expo);
+}
+.proj-card:hover{border-color:#000;transform:translateY(-4px)}
+.proj-card.is-hidden{display:none}
+.proj-plate-btn{
+  display:block;width:100%;padding:0;background:var(--bg);border:0;cursor:pointer;
+  overflow:hidden;position:relative;text-align:left;
+}
+.proj-plate-btn svg{
+  width:100%;aspect-ratio:16/10;display:block;
+  transition:transform .6s var(--ease-expo);
+}
+.proj-card:hover .proj-plate-btn svg{transform:scale(1.025)}
+.proj-body{
+  padding:clamp(20px,2.6vw,28px);
+  display:flex;flex-direction:column;gap:14px;flex:1;
+}
+.proj-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font:400 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--paper-muted);
+}
+.proj-title{
+  font:400 clamp(22px,2.4vw,28px)/1.12 var(--sans);letter-spacing:-0.025em;
+  color:var(--paper-ink);
+}
+.proj-desc{
+  font:400 14px/1.6 var(--sans);color:var(--paper-muted);flex:1;text-wrap:pretty;
+}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+.paper-tag{
+  font:400 11px/1 var(--mono);letter-spacing:.03em;text-transform:uppercase;
+  color:var(--paper-ink);border:1px solid var(--paper-line);padding:6px 8px;
+}
+.proj-actions{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-top:1px solid var(--paper-line);
+  padding-top:16px;margin-top:4px;
+}
+.proj-link{
+  background:none;border:0;cursor:pointer;padding:6px 0;
+  font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  color:var(--paper-ink);text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:opacity .2s;
+}
+.proj-link:hover{opacity:.65}
+@media (max-width:860px){
+  .archive-grid{grid-template-columns:1fr}
+}
+
+/* =====================================================================
+   SECTION 04 — ABOUT & CAPABILITIES (SLATE BAND)
+   ===================================================================== */
+.about-grid{
+  display:grid;grid-template-columns:360px 1fr;gap:clamp(32px,5vw,76px);
+  align-items:start;
+  margin-bottom:clamp(56px,7vw,92px);
+}
+.portrait-frame{
+  position:relative;
+  background:#000;
+  border:1px solid var(--line-dark);
+  padding:12px;
+}
+.portrait-box{
+  position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;background:#263943;
+}
+.portrait-box img{
+  width:100%;height:100%;object-fit:cover;object-position:center top;display:block;
+  filter:grayscale(100%) contrast(1.06);
+  transition:filter .5s var(--ease-expo),transform .6s var(--ease-expo);
+}
+.portrait-frame:hover .portrait-box img{filter:grayscale(18%) contrast(1.04);transform:scale(1.02)}
+.portrait-cap{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-top:12px;
+  font:400 11px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ink-muted);
+}
+.about-copy{display:flex;flex-direction:column;gap:24px}
+.about-lead{
+  font:400 clamp(22px,2.8vw,34px)/1.28 var(--sans);letter-spacing:-0.025em;
+  text-wrap:pretty;
+}
+.about-bio{
+  font:400 16px/1.68 var(--sans);color:rgba(255,255,255,.86);
+  max-width:680px;text-wrap:pretty;
+}
+.meta-strip{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+  border-top:1px solid var(--line-dark);
+  border-bottom:1px solid var(--line-dark);
+  padding:20px 0;
+}
+.meta-item dt{
+  font:400 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-muted);margin-bottom:8px;
+}
+.meta-item dd{font:400 14px/1.5 var(--sans);color:#fff}
+
+.skills-matrix{
+  border-top:1px solid var(--line-dark);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.skill-col{
+  padding:clamp(20px,2.6vw,30px) clamp(14px,2vw,24px);
+  border-bottom:1px solid var(--line-dark);
+  border-right:1px solid var(--line-dark);
+  display:flex;flex-direction:column;gap:14px;
+}
+.skill-col:nth-child(4n){border-right:0}
+.skill-col h3{
+  font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;
+}
+.skill-col ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.skill-col li{font:400 13px/1.45 var(--sans);color:var(--ink-muted)}
+@media (max-width:1024px){
+  .skills-matrix{grid-template-columns:repeat(2,1fr)}
+  .skill-col:nth-child(4n){border-right:1px solid var(--line-dark)}
+  .skill-col:nth-child(2n){border-right:0}
+}
+@media (max-width:860px){
+  .about-grid{grid-template-columns:1fr}
+  .portrait-frame{max-width:360px}
+}
+@media (max-width:560px){
+  .meta-strip{grid-template-columns:1fr}
+  .skills-matrix{grid-template-columns:1fr}
+  .skill-col{border-right:0!important}
+}
+
+/* =====================================================================
+   SECTION 05 — EXPERIENCE, EDUCATION & CERTIFICATIONS (BLACK BAND)
+   ===================================================================== */
+.ledger-group{margin-bottom:clamp(44px,6vw,72px)}
+.ledger-group:last-child{margin-bottom:0}
+.ledger-heading{
+  font:400 12px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--ink-muted);margin-bottom:18px;
+}
+.ledger-table{border-top:1px solid var(--line-black)}
+.ledger-row{
+  display:grid;grid-template-columns:220px 1fr;gap:clamp(16px,3vw,48px);
+  padding:clamp(22px,3vw,32px) 0;
+  border-bottom:1px solid var(--line-black);
+  align-items:start;
+}
+.ledger-period{
+  font:400 12px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  color:var(--ink-muted);
+}
+.ledger-role{
+  font:400 clamp(20px,2.4vw,26px)/1.2 var(--sans);letter-spacing:-0.02em;margin-bottom:6px;
+}
+.ledger-org{
+  font:400 13px/1.5 var(--mono);color:var(--ink-muted);margin-bottom:14px;
+}
+.ledger-notes{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ledger-notes li{
+  display:grid;grid-template-columns:16px 1fr;gap:8px;
+  font:400 14px/1.6 var(--sans);color:rgba(255,255,255,.82);max-width:720px;
+}
+.ledger-notes li::before{content:"→";font-family:var(--mono);color:var(--ink-soft)}
+.cert-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  border-top:1px solid var(--line-black);
+}
+.cert-item{
+  padding:20px 24px 20px 0;
+  border-bottom:1px solid var(--line-black);
+  display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:baseline;
+}
+.cert-item:nth-child(2n){padding-left:24px;border-left:1px solid var(--line-black)}
+.cert-num{font:400 12px/1 var(--mono);color:var(--ink-soft)}
+.cert-text{font:400 14px/1.55 var(--sans);color:rgba(255,255,255,.88)}
+@media (max-width:760px){
+  .ledger-row{grid-template-columns:1fr;gap:10px}
+  .cert-grid{grid-template-columns:1fr}
+  .cert-item:nth-child(2n){padding-left:0;border-left:0}
+}
+
+/* =====================================================================
+   SECTION 06 — CONTACT & FOOTER (PAPER BAND)
+   ===================================================================== */
+.contact-grid{
+  display:grid;grid-template-columns:0.95fr 1.05fr;gap:clamp(36px,6vw,96px);
+  align-items:start;
+}
+.contact-title{
+  font:400 clamp(32px,4.5vw,56px)/1.04 var(--sans);letter-spacing:-0.035em;
+  margin-bottom:18px;text-wrap:balance;
+}
+.contact-copy{
+  font:400 15px/1.65 var(--sans);color:var(--paper-muted);
+  max-width:440px;margin-bottom:28px;text-wrap:pretty;
+}
+.direct-list{
+  border-top:1px solid var(--paper-line);
+  display:flex;flex-direction:column;
+}
+.direct-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 0;border-bottom:1px solid var(--paper-line);
+  font:400 13px/1.4 var(--mono);
+}
+.direct-label{color:var(--paper-muted);text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.direct-val{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.direct-val a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.direct-val a:hover{border-color:#000}
+.copy-email-btn{
+  background:transparent;border:1px solid var(--paper-line);color:var(--paper-ink);
+  padding:6px 10px;cursor:pointer;font:400 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.copy-email-btn:hover{background:#000;color:#fff;border-color:#000}
+
+.contact-form{
+  background:#fff;border:1px solid var(--paper-line);
+  padding:clamp(24px,3.2vw,40px);
+  display:flex;flex-direction:column;gap:20px;
+}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{
+  font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--paper-ink);
+}
+.field input,.field textarea{
+  width:100%;background:var(--paper);border:1px solid var(--paper-line);
+  color:var(--paper-ink);padding:14px 16px;
+  font:400 15px/1.5 var(--sans);
+  border-radius:0;transition:border-color .2s,background .2s;
+}
+.field input:focus,.field textarea:focus{background:#fff;border-color:#000;outline:none}
+.field textarea{min-height:132px;resize:vertical}
+.field-err{
+  font:400 12px/1.4 var(--mono);color:#9f1c1c;min-height:0;
+}
+.field.has-error input,.field.has-error textarea{border-color:#9f1c1c}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-status{
+  font:400 13px/1.5 var(--mono);padding:12px 14px;border:1px solid var(--paper-line);
+  display:none;
+}
+.form-status.is-visible{display:block}
+.form-status.is-ok{background:#000;color:#fff;border-color:#000}
+.form-status.is-err{background:#fdf2f2;color:#7f1d1d;border-color:#9f1c1c}
+
+.colophon{
+  margin-top:clamp(56px,7vw,96px);
+  border-top:1px solid var(--paper-line);
+  padding-top:24px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+  font:400 11px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  color:var(--paper-muted);
+}
+.colophon-links{display:flex;flex-wrap:wrap;gap:20px}
+.colophon a{text-decoration:none;color:var(--paper-ink);transition:opacity .2s}
+.colophon a:hover{opacity:.62}
+@media (max-width:920px){
+  .contact-grid{grid-template-columns:1fr}
+}
+
+/* =====================================================================
+   PROJECT MONOGRAPH DRAWER (SLIDE-OVER CASE STUDY)
+   ===================================================================== */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:130;
+  background:rgba(0,0,0,.64);
+  opacity:0;visibility:hidden;
+  transition:opacity .35s var(--ease-expo),visibility 0s linear .35s;
+}
+.modal-backdrop.is-open{
+  opacity:1;visibility:visible;
+  transition:opacity .35s var(--ease-expo),visibility 0s linear 0s;
+}
+.case-drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:140;
+  width:min(680px,100vw);
+  background:#000;color:#fff;
+  border-left:1px solid var(--line-dark);
+  transform:translateX(100%);
+  visibility:hidden;
+  transition:transform .5s var(--ease-panel),visibility 0s linear .5s;
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+}
+.case-drawer.is-open{
+  transform:translateX(0);
+  visibility:visible;
+  transition:transform .5s var(--ease-panel),visibility 0s linear 0s;
+}
+.case-head{
+  position:sticky;top:0;z-index:2;
+  background:#000;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px clamp(20px,3vw,36px);
+  border-bottom:1px solid var(--line-black);
+}
+.case-kicker{font:400 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.case-close{
+  background:none;border:1px solid var(--line-dark);color:#fff;
+  min-height:40px;padding:0 14px;cursor:pointer;
+  font:400 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  transition:background .2s,color .2s;
+}
+.case-close:hover{background:#fff;color:#000}
+.case-body{
+  padding:clamp(24px,4vw,40px) clamp(20px,3vw,36px);
+  display:flex;flex-direction:column;gap:26px;flex:1;
+}
+.case-title{font:400 clamp(28px,4vw,42px)/1.08 var(--sans);letter-spacing:-0.03em}
+.case-summary{font:400 16px/1.6 var(--sans);color:rgba(255,255,255,.88)}
+.case-plate{border:1px solid var(--line-black);background:var(--bg);overflow:hidden}
+.case-plate svg{width:100%;aspect-ratio:16/10;display:block}
+.case-foot{
+  margin-top:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:20px clamp(20px,3vw,36px);
+  border-top:1px solid var(--line-black);
+  background:#000;
+}
+.case-nav-btn{
+  background:none;border:1px solid var(--line-dark);color:#fff;
+  min-height:42px;padding:0 14px;cursor:pointer;
+  font:400 11px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;
+  transition:background .2s,color .2s;
+}
+.case-nav-btn:hover{background:#fff;color:#000}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .manifesto-word{color:#fff!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#featured">Skip to selected work</a>
+
+<!-- =====================================================================
+     HERO — Exact PARALLAX Stage + 12 Ring Paths
+     ===================================================================== -->
+<section class="stage" id="top" aria-label="Introduction">
+  <div class="scene" aria-hidden="false">
+    <div class="portrait-disc">
+      <img class="hero-portrait" src="images/profile.jpg" alt="Portrait of Kundan Singh Shekhawat in a charcoal blazer against a slate-blue background" draggable="false">
+    </div>
+    <svg class="rings" viewBox="0 0 1280 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M63.82 409.55C63.71 407.98 63.31 403.27 63.17 400.13C63.03 396.99 62.95 393.83 62.98 390.68C63.01 387.53 63.12 384.37 63.33 381.22C63.54 378.07 63.87 374.93 64.26 371.80C64.66 368.67 65.14 365.54 65.70 362.43C66.26 359.32 66.89 356.21 67.62 353.14C68.35 350.06 69.17 347.01 70.08 343.98C70.99 340.95 72.01 337.95 73.09 334.98C74.17 332.01 75.33 329.05 76.57 326.14C77.81 323.23 79.11 320.35 80.51 317.51C81.91 314.67 83.39 311.87 84.95 309.12C86.51 306.37 88.14 303.66 89.85 301.00C91.55 298.34 93.34 295.73 95.18 293.16C97.02 290.59 98.91 288.05 100.87 285.58C102.84 283.11 104.88 280.70 106.97 278.34C109.06 275.98 111.23 273.68 113.44 271.43C115.65 269.18 117.93 266.99 120.25 264.86C122.57 262.73 124.95 260.66 127.38 258.65C129.81 256.64 132.29 254.70 134.82 252.82C137.35 250.94 139.92 249.12 142.54 247.37C145.16 245.62 147.82 243.92 150.51 242.29C153.20 240.66 155.92 239.07 158.69 237.57C161.46 236.07 164.27 234.63 167.11 233.28C169.96 231.93 172.84 230.66 175.76 229.46C178.68 228.26 181.64 227.15 184.61 226.10C187.58 225.05 190.58 224.05 193.60 223.14C196.62 222.23 199.66 221.39 202.73 220.64C205.80 219.89 208.89 219.23 212.00 218.64C215.11 218.05 218.23 217.55 221.36 217.11C224.49 216.67 227.77 216.31 230.79 216.01C233.81 215.71 238.05 215.45 239.50 215.34"/>
+      <path d="M122.52 484.49C121.83 483.37 119.70 480.04 118.37 477.77C117.04 475.50 115.77 473.19 114.54 470.86C113.31 468.53 112.12 466.16 111.02 463.77C109.92 461.38 108.90 458.94 107.93 456.49C106.96 454.04 106.05 451.55 105.20 449.05C104.35 446.55 103.54 444.03 102.82 441.49C102.09 438.95 101.43 436.38 100.85 433.80C100.27 431.22 99.78 428.61 99.34 426.00C98.90 423.39 98.49 420.76 98.18 418.13C97.87 415.50 97.63 412.86 97.48 410.21C97.33 407.56 97.30 404.90 97.30 402.25C97.30 399.60 97.33 396.94 97.47 394.29C97.61 391.64 97.85 389.00 98.15 386.36C98.45 383.73 98.85 381.10 99.29 378.48C99.73 375.87 100.23 373.25 100.81 370.67C101.39 368.09 102.06 365.52 102.78 362.97C103.50 360.42 104.28 357.89 105.13 355.38C105.97 352.87 106.88 350.37 107.85 347.91C108.82 345.45 109.87 343.02 110.97 340.61C112.07 338.20 113.22 335.82 114.44 333.47C115.66 331.12 116.95 328.80 118.29 326.52C119.64 324.24 121.05 322.00 122.51 319.80C123.97 317.60 125.49 315.43 127.06 313.30C128.63 311.17 130.23 309.06 131.91 307.02C133.59 304.98 135.34 303.00 137.14 301.06C138.94 299.12 140.80 297.25 142.70 295.41C144.60 293.57 146.53 291.77 148.52 290.03C150.51 288.29 152.53 286.60 154.61 284.98C156.69 283.36 158.83 281.81 160.99 280.29C163.15 278.77 165.33 277.30 167.55 275.88C169.77 274.46 172.02 273.09 174.31 271.79C176.60 270.49 178.93 269.24 181.28 268.06C183.63 266.88 186.02 265.75 188.43 264.69C190.84 263.63 193.29 262.66 195.75 261.71C198.21 260.76 200.67 259.81 203.17 258.97C205.67 258.13 208.19 257.36 210.73 256.65C213.27 255.94 215.83 255.31 218.41 254.73C220.99 254.14 223.58 253.60 226.18 253.14C228.78 252.68 231.40 252.30 234.03 251.99C236.66 251.69 239.30 251.49 241.94 251.31C244.58 251.13 247.23 250.95 249.88 250.90C252.53 250.85 255.19 250.89 257.84 251.01C260.49 251.13 263.13 251.38 265.77 251.64C268.41 251.90 271.07 252.22 273.68 252.58C276.29 252.94 280.15 253.59 281.44 253.79"/>
+      <path d="M196.72 531.07C195.73 530.51 192.74 528.87 190.79 527.70C188.84 526.53 186.91 525.31 185.03 524.03C183.15 522.75 181.31 521.42 179.51 520.04C177.71 518.66 175.96 517.21 174.24 515.73C172.52 514.25 170.82 512.75 169.17 511.19C167.52 509.63 165.93 508.02 164.36 506.39C162.79 504.76 161.25 503.09 159.75 501.40C158.25 499.70 156.77 497.99 155.36 496.22C153.95 494.45 152.58 492.63 151.27 490.79C149.96 488.95 148.71 487.06 147.48 485.16C146.25 483.26 145.05 481.34 143.90 479.39C142.75 477.44 141.64 475.45 140.60 473.44C139.56 471.43 138.58 469.38 137.66 467.31C136.74 465.24 135.90 463.13 135.09 461.01C134.28 458.89 133.51 456.75 132.80 454.60C132.09 452.45 131.42 450.27 130.83 448.08C130.24 445.89 129.71 443.67 129.25 441.45C128.79 439.23 128.40 436.99 128.06 434.74C127.72 432.50 127.45 430.24 127.21 427.98C126.97 425.72 126.76 423.45 126.64 421.18C126.52 418.91 126.45 416.63 126.48 414.36C126.51 412.09 126.65 409.81 126.83 407.55C127.01 405.29 127.27 403.03 127.55 400.78C127.83 398.53 128.12 396.28 128.49 394.04C128.86 391.80 129.29 389.56 129.79 387.35C130.29 385.14 130.87 382.95 131.49 380.77C132.11 378.59 132.78 376.42 133.51 374.27C134.24 372.12 135.04 369.99 135.88 367.89C136.72 365.79 137.61 363.71 138.55 361.65C139.49 359.59 140.46 357.54 141.51 355.53C142.56 353.52 143.68 351.55 144.84 349.60C146.00 347.65 147.20 345.73 148.45 343.84C149.70 341.95 150.98 340.08 152.32 338.26C153.66 336.44 155.07 334.66 156.51 332.91C157.95 331.16 159.43 329.45 160.96 327.78C162.49 326.11 164.06 324.48 165.67 322.88C167.27 321.28 168.91 319.70 170.59 318.19C172.27 316.68 174.01 315.21 175.77 313.79C177.53 312.37 179.33 310.99 181.17 309.66C183.01 308.33 184.88 307.05 186.79 305.82C188.69 304.59 190.64 303.43 192.60 302.29C194.56 301.16 196.55 300.05 198.57 299.01C200.59 297.97 202.63 296.98 204.71 296.06C206.79 295.14 208.90 294.29 211.02 293.49C213.14 292.69 215.29 291.94 217.45 291.25C219.61 290.56 221.79 289.93 223.99 289.35C226.19 288.78 228.41 288.26 230.63 287.80C232.85 287.34 235.09 286.90 237.33 286.56C239.58 286.22 241.84 285.94 244.10 285.73C246.36 285.52 248.63 285.38 250.90 285.30C253.17 285.22 255.44 285.20 257.71 285.23C259.98 285.26 262.25 285.33 264.51 285.47C266.77 285.61 269.05 285.81 271.30 286.09C273.55 286.37 275.79 286.73 278.02 287.14C280.25 287.55 282.47 288.02 284.67 288.54C286.88 289.06 289.07 289.62 291.25 290.24C293.43 290.86 295.60 291.51 297.74 292.24C299.88 292.97 302.00 293.76 304.10 294.61C306.20 295.46 308.28 296.35 310.33 297.31C312.38 298.27 315.16 299.73 316.39 300.36C317.62 300.99 317.49 300.98 317.71 301.10"/>
+      <path d="M1032.50 215.26C1034.08 215.36 1038.82 215.57 1041.96 215.85C1045.11 216.13 1048.25 216.49 1051.37 216.93C1054.49 217.37 1057.61 217.88 1060.70 218.48C1063.79 219.08 1066.87 219.78 1069.92 220.56C1072.97 221.34 1076.00 222.21 1079.01 223.13C1082.02 224.05 1085.02 225.01 1087.98 226.07C1090.94 227.12 1093.88 228.25 1096.78 229.46C1099.68 230.67 1102.54 231.98 1105.37 233.34C1108.20 234.70 1111.00 236.13 1113.77 237.62C1116.54 239.11 1119.27 240.65 1121.96 242.27C1124.65 243.89 1127.30 245.59 1129.90 247.35C1132.51 249.10 1135.07 250.92 1137.59 252.80C1140.11 254.68 1142.60 256.61 1145.02 258.61C1147.44 260.61 1149.82 262.68 1152.13 264.81C1154.45 266.94 1156.72 269.12 1158.91 271.38C1161.10 273.63 1163.22 275.97 1165.29 278.34C1167.36 280.71 1169.36 283.15 1171.31 285.62C1173.26 288.09 1175.16 290.61 1176.99 293.17C1178.82 295.74 1180.58 298.35 1182.27 301.01C1183.96 303.67 1185.56 306.39 1187.11 309.14C1188.66 311.89 1190.17 314.67 1191.58 317.49C1192.99 320.31 1194.34 323.17 1195.56 326.08C1196.78 328.99 1197.88 331.95 1198.93 334.93C1199.98 337.91 1200.97 340.91 1201.86 343.94C1202.75 346.97 1203.56 350.02 1204.28 353.09C1205.00 356.16 1205.63 359.25 1206.18 362.35C1206.73 365.45 1207.20 368.57 1207.57 371.70C1207.94 374.83 1208.22 377.97 1208.42 381.11C1208.62 384.25 1208.75 387.40 1208.78 390.54C1208.81 393.68 1208.73 396.96 1208.62 399.96C1208.51 402.96 1208.19 407.11 1208.10 408.54"/>
+      <path d="M990.53 253.66C991.84 253.43 995.75 252.69 998.38 252.30C1001.00 251.91 1003.64 251.59 1006.28 251.34C1008.92 251.09 1011.57 250.88 1014.21 250.77C1016.86 250.66 1019.50 250.65 1022.15 250.70C1024.80 250.75 1027.44 250.89 1030.08 251.07C1032.72 251.25 1035.35 251.48 1037.97 251.78C1040.59 252.08 1043.22 252.43 1045.82 252.86C1048.42 253.30 1051.02 253.81 1053.59 254.39C1056.16 254.97 1058.71 255.61 1061.25 256.32C1063.79 257.03 1066.30 257.81 1068.80 258.65C1071.30 259.48 1073.78 260.38 1076.23 261.33C1078.68 262.28 1081.12 263.29 1083.52 264.36C1085.92 265.43 1088.30 266.56 1090.65 267.74C1093.00 268.92 1095.33 270.14 1097.61 271.45C1099.89 272.75 1102.12 274.15 1104.34 275.57C1106.55 276.99 1108.74 278.45 1110.90 279.96C1113.06 281.47 1115.20 283.00 1117.28 284.62C1119.36 286.24 1121.38 287.93 1123.37 289.66C1125.36 291.39 1127.30 293.18 1129.19 295.01C1131.08 296.84 1132.93 298.73 1134.73 300.66C1136.53 302.59 1138.29 304.56 1139.98 306.58C1141.67 308.60 1143.32 310.68 1144.89 312.80C1146.46 314.92 1147.96 317.10 1149.42 319.30C1150.88 321.50 1152.29 323.75 1153.64 326.02C1154.99 328.29 1156.28 330.60 1157.50 332.94C1158.72 335.28 1159.87 337.67 1160.96 340.08C1162.05 342.49 1163.07 344.93 1164.03 347.39C1164.99 349.85 1165.89 352.34 1166.72 354.85C1167.55 357.36 1168.32 359.89 1169.02 362.44C1169.72 364.99 1170.35 367.56 1170.93 370.14C1171.51 372.72 1172.04 375.31 1172.49 377.92C1172.94 380.53 1173.32 383.15 1173.62 385.78C1173.92 388.41 1174.13 391.05 1174.29 393.69C1174.45 396.33 1174.55 398.98 1174.56 401.63C1174.57 404.28 1174.48 406.93 1174.34 409.57C1174.19 412.21 1173.99 414.85 1173.69 417.48C1173.39 420.11 1173.02 422.73 1172.57 425.34C1172.12 427.94 1171.58 430.53 1171.00 433.11C1170.42 435.69 1169.81 438.25 1169.11 440.80C1168.41 443.35 1167.66 445.88 1166.81 448.38C1165.96 450.88 1165.02 453.34 1164.03 455.78C1163.04 458.22 1161.98 460.64 1160.89 463.03C1159.80 465.42 1158.67 467.80 1157.47 470.14C1156.27 472.48 1155.01 474.80 1153.68 477.07C1152.35 479.34 1150.20 482.64 1149.51 483.76"/>
+      <path d="M954.54 300.58C955.55 300.08 958.56 298.51 960.61 297.56C962.66 296.61 964.74 295.72 966.83 294.86C968.92 294.00 971.03 293.19 973.16 292.43C975.29 291.67 977.44 290.95 979.61 290.31C981.78 289.67 983.97 289.10 986.17 288.58C988.37 288.06 990.59 287.59 992.81 287.17C995.03 286.75 997.26 286.34 999.51 286.05C1001.75 285.76 1004.02 285.58 1006.28 285.42C1008.54 285.26 1010.80 285.17 1013.06 285.11C1015.32 285.06 1017.59 285.04 1019.86 285.09C1022.13 285.14 1024.40 285.25 1026.66 285.43C1028.92 285.61 1031.18 285.83 1033.42 286.15C1035.66 286.47 1037.90 286.89 1040.12 287.34C1042.34 287.79 1044.56 288.28 1046.76 288.83C1048.96 289.38 1051.14 289.99 1053.31 290.65C1055.48 291.31 1057.63 292.04 1059.76 292.81C1061.89 293.58 1064.00 294.41 1066.09 295.29C1068.17 296.18 1070.24 297.12 1072.27 298.12C1074.30 299.12 1076.29 300.21 1078.27 301.32C1080.25 302.43 1082.21 303.56 1084.13 304.76C1086.05 305.96 1087.94 307.22 1089.78 308.54C1091.62 309.86 1093.41 311.25 1095.18 312.66C1096.95 314.07 1098.71 315.49 1100.42 316.97C1102.13 318.45 1103.81 319.98 1105.44 321.55C1107.07 323.12 1108.64 324.75 1110.18 326.41C1111.72 328.07 1113.22 329.76 1114.67 331.50C1116.12 333.24 1117.51 335.03 1118.86 336.84C1120.21 338.65 1121.52 340.50 1122.79 342.37C1124.06 344.24 1125.32 346.12 1126.50 348.05C1127.68 349.98 1128.82 351.94 1129.90 353.93C1130.98 355.92 1132.02 357.93 1132.98 359.98C1133.94 362.03 1134.84 364.12 1135.69 366.22C1136.54 368.32 1137.35 370.43 1138.09 372.57C1138.83 374.71 1139.53 376.87 1140.15 379.05C1140.77 381.23 1141.32 383.43 1141.83 385.63C1142.34 387.83 1142.83 390.05 1143.24 392.28C1143.65 394.51 1144.01 396.75 1144.32 398.99C1144.63 401.24 1144.90 403.49 1145.08 405.75C1145.26 408.01 1145.38 410.28 1145.42 412.55C1145.46 414.82 1145.41 417.09 1145.32 419.36C1145.23 421.63 1145.10 423.89 1144.90 426.15C1144.70 428.41 1144.46 430.67 1144.13 432.91C1143.80 435.15 1143.39 437.39 1142.94 439.61C1142.49 441.83 1141.97 444.05 1141.41 446.24C1140.85 448.44 1140.24 450.62 1139.56 452.78C1138.88 454.94 1138.14 457.08 1137.35 459.20C1136.56 461.32 1135.73 463.44 1134.83 465.52C1133.93 467.60 1132.98 469.65 1131.97 471.67C1130.96 473.69 1129.87 475.69 1128.75 477.65C1127.63 479.61 1126.46 481.55 1125.25 483.46C1124.04 485.37 1122.79 487.25 1121.50 489.10C1120.21 490.95 1118.87 492.78 1117.49 494.57C1116.11 496.36 1114.66 498.11 1113.20 499.83C1111.74 501.55 1110.24 503.25 1108.70 504.90C1107.16 506.55 1105.57 508.17 1103.94 509.74C1102.31 511.31 1100.63 512.84 1098.92 514.33C1097.21 515.82 1095.48 517.29 1093.69 518.68C1091.90 520.07 1090.05 521.38 1088.18 522.67C1086.31 523.95 1084.39 525.18 1082.47 526.39C1080.55 527.60 1077.78 529.22 1076.63 529.92C1075.48 530.62 1075.73 530.48 1075.55 530.59"/>
+      <path d="M501.59 510.41C500.50 509.20 497.15 505.62 495.03 503.15C492.90 500.68 490.83 498.16 488.84 495.58C486.85 493.00 484.92 490.36 483.07 487.67C481.22 484.99 479.43 482.25 477.72 479.47C476.01 476.69 474.38 473.86 472.80 471.00C471.23 468.14 469.72 465.24 468.27 462.31C466.81 459.38 465.40 456.44 464.07 453.45C462.74 450.46 461.46 447.43 460.29 444.37C459.12 441.31 458.05 438.20 457.07 435.07C456.09 431.94 455.19 428.77 454.39 425.59C453.59 422.41 452.88 419.19 452.25 415.97C451.62 412.75 451.07 409.51 450.63 406.25C450.19 402.99 449.84 399.71 449.58 396.43C449.32 393.15 449.15 389.87 449.07 386.58C448.99 383.29 449.02 380.00 449.12 376.71C449.22 373.42 449.40 370.14 449.67 366.86C449.94 363.58 450.28 360.31 450.73 357.05C451.18 353.79 451.73 350.54 452.38 347.32C453.03 344.10 453.78 340.90 454.61 337.72C455.44 334.54 456.37 331.39 457.36 328.26C458.35 325.13 459.41 322.02 460.56 318.95C461.71 315.88 462.95 312.84 464.27 309.84C465.59 306.84 467.00 303.88 468.46 300.95C469.92 298.02 471.45 295.12 473.05 292.27C474.65 289.42 476.33 286.60 478.06 283.83C479.79 281.06 481.58 278.32 483.45 275.64C485.31 272.96 487.25 270.32 489.25 267.73C491.25 265.14 493.31 262.60 495.43 260.11C497.55 257.62 499.72 255.18 501.97 252.80C504.22 250.43 506.53 248.10 508.91 245.86C511.29 243.62 513.75 241.46 516.26 239.36C518.77 237.27 521.35 235.25 523.96 233.29C526.57 231.33 529.24 229.43 531.94 227.59C534.65 225.75 537.39 223.97 540.19 222.28C542.99 220.59 545.83 218.99 548.72 217.47C551.61 215.95 554.55 214.51 557.51 213.14C560.47 211.77 563.47 210.47 566.49 209.23C569.51 207.99 572.55 206.80 575.62 205.69C578.69 204.58 581.79 203.54 584.92 202.59C588.04 201.64 591.20 200.76 594.37 199.98C597.54 199.20 600.75 198.53 603.96 197.93C607.17 197.33 610.40 196.82 613.64 196.38C616.88 195.94 620.13 195.56 623.39 195.27C626.65 194.98 629.93 194.77 633.20 194.61C636.47 194.46 639.75 194.34 643.03 194.34C646.31 194.34 649.60 194.42 652.88 194.60C656.16 194.78 659.44 195.08 662.71 195.43C665.98 195.78 669.25 196.18 672.51 196.69C675.76 197.20 680.06 198.10 682.24 198.52C684.42 198.94 685.02 199.09 685.58 199.21"/>
+      <path d="M840.46 484.48C839.48 486.16 836.63 491.26 834.58 494.57C832.53 497.88 830.39 501.14 828.17 504.33C825.95 507.52 823.64 510.66 821.26 513.73C818.88 516.80 816.40 519.81 813.86 522.75C811.32 525.69 808.68 528.56 805.99 531.37C803.30 534.18 800.54 536.92 797.71 539.59C794.88 542.26 791.99 544.86 789.03 547.38C786.07 549.90 783.02 552.33 779.94 554.70C776.86 557.07 773.72 559.37 770.53 561.59C767.34 563.81 764.09 565.97 760.79 568.02C757.49 570.07 754.13 572.06 750.71 573.92C747.29 575.78 743.47 577.71 740.28 579.17C737.09 580.63 733.03 582.10 731.58 582.69"/>
+      <path d="M552.50 599.50C550.59 598.76 544.83 596.65 541.05 595.09C537.27 593.53 533.52 591.87 529.82 590.11C526.12 588.35 522.47 586.48 518.87 584.51C515.27 582.54 511.71 580.47 508.21 578.32C504.71 576.17 501.26 573.91 497.86 571.59C494.46 569.27 491.10 566.87 487.81 564.38C484.52 561.89 481.27 559.32 478.11 556.66C474.95 554.00 471.85 551.25 468.84 548.41C465.82 545.57 462.89 542.64 460.02 539.64C457.15 536.64 454.35 533.55 451.64 530.40C448.93 527.25 446.28 524.03 443.75 520.73C441.22 517.43 438.80 514.03 436.46 510.58C434.12 507.13 431.86 503.62 429.70 500.05C427.54 496.48 425.45 492.85 423.49 489.16C421.53 485.47 419.69 481.71 417.93 477.91C416.17 474.11 414.52 470.26 412.95 466.38C411.38 462.50 409.86 458.59 408.48 454.63C407.10 450.67 405.83 446.65 404.67 442.62C403.51 438.59 402.45 434.52 401.52 430.42C400.59 426.32 399.77 422.18 399.09 418.03C398.41 413.88 397.86 409.70 397.42 405.52C396.98 401.34 396.65 397.13 396.45 392.93C396.25 388.73 396.16 384.52 396.20 380.31C396.24 376.10 396.41 371.89 396.68 367.69C396.95 363.49 397.34 359.30 397.84 355.13C398.34 350.96 398.95 346.79 399.68 342.65C400.41 338.51 401.25 334.39 402.21 330.30C403.17 326.21 404.25 322.14 405.43 318.12C406.62 314.10 407.92 310.11 409.32 306.16C410.72 302.21 412.25 298.30 413.84 294.43C415.43 290.56 417.11 286.72 418.89 282.94C420.67 279.16 422.55 275.42 424.53 271.74C426.50 268.06 428.59 264.43 430.74 260.85C432.89 257.27 435.12 253.73 437.46 250.28C439.80 246.83 442.25 243.44 444.79 240.14C447.33 236.84 449.98 233.61 452.70 230.46C455.42 227.31 458.23 224.23 461.12 221.24C464.01 218.25 467.00 215.37 470.05 212.55C473.10 209.73 476.21 206.98 479.39 204.32C482.56 201.66 485.80 199.08 489.10 196.58C492.40 194.08 495.76 191.67 499.17 189.34C502.58 187.01 506.06 184.78 509.57 182.62C513.08 180.46 516.63 178.36 520.23 176.35C523.83 174.34 527.47 172.42 531.16 170.58C534.85 168.74 538.58 166.97 542.35 165.31C546.12 163.65 549.93 162.07 553.77 160.59C557.61 159.11 561.50 157.70 565.41 156.41C569.32 155.12 573.27 153.91 577.25 152.82C581.23 151.73 585.24 150.74 589.27 149.86C593.30 148.98 597.35 148.19 601.43 147.53C605.50 146.87 609.61 146.33 613.72 145.89C617.83 145.45 621.95 145.13 626.07 144.90C630.20 144.67 634.34 144.53 638.47 144.50C642.61 144.47 646.75 144.53 650.88 144.70C655.01 144.87 659.15 145.16 663.27 145.54C667.39 145.92 671.51 146.42 675.61 147.01C679.71 147.60 683.81 148.28 687.88 149.07C691.95 149.86 696.02 150.74 700.05 151.74C704.08 152.74 708.10 153.85 712.08 155.06C716.06 156.27 720.01 157.58 723.93 159.00C727.84 160.42 731.74 161.94 735.57 163.58C739.41 165.22 743.20 166.98 746.94 168.83C750.68 170.68 754.39 172.61 758.03 174.66C761.67 176.71 765.26 178.85 768.78 181.11C772.30 183.37 775.74 185.75 779.13 188.20C782.52 190.65 785.85 193.19 789.12 195.80C792.39 198.41 795.60 201.09 798.73 203.87C801.86 206.65 804.93 209.52 807.89 212.48C810.85 215.44 813.71 218.50 816.49 221.63C819.27 224.76 821.98 227.97 824.60 231.24C827.22 234.51 829.78 237.83 832.22 241.23C834.66 244.63 837.02 248.10 839.27 251.63C841.52 255.16 843.67 258.77 845.73 262.41C847.79 266.05 849.78 269.75 851.65 273.49C853.52 277.24 855.28 281.04 856.94 284.88C858.60 288.72 860.15 292.61 861.59 296.54C863.03 300.47 864.45 304.77 865.58 308.44C866.71 312.11 867.90 316.86 868.36 318.54"/>
+      <path d="M914.79 400.51C914.66 402.77 914.38 409.57 914.00 414.09C913.62 418.61 913.12 423.13 912.50 427.62C911.88 432.11 911.14 436.58 910.30 441.03C909.46 445.48 908.53 449.93 907.47 454.33C906.41 458.73 905.23 463.11 903.94 467.45C902.65 471.79 901.21 476.09 899.71 480.36C898.21 484.63 896.62 488.88 894.92 493.07C893.22 497.26 891.41 501.42 889.51 505.53C887.61 509.64 885.61 513.71 883.49 517.71C881.37 521.71 879.14 525.67 876.81 529.55C874.48 533.43 872.02 537.25 869.49 541.01C866.96 544.77 864.36 548.49 861.63 552.11C858.90 555.73 856.06 559.27 853.13 562.73C850.20 566.19 847.16 569.57 844.05 572.86C840.93 576.15 837.73 579.37 834.44 582.49C831.16 585.61 827.79 588.65 824.34 591.59C820.89 594.53 817.35 597.37 813.75 600.12C810.15 602.87 806.47 605.52 802.74 608.09C799.01 610.66 795.19 613.15 791.39 615.55C787.59 617.95 781.85 621.32 779.94 622.47"/>
+      <path d="M344.85 393.51C344.73 390.98 344.23 383.38 344.13 378.31C344.03 373.24 344.07 368.14 344.27 363.06C344.47 357.98 344.81 352.87 345.33 347.80C345.85 342.73 346.54 337.66 347.39 332.62C348.24 327.58 349.26 322.57 350.42 317.59C351.58 312.61 352.87 307.65 354.32 302.74C355.77 297.83 357.36 292.95 359.11 288.14C360.86 283.33 362.76 278.56 364.80 273.86C366.84 269.16 369.02 264.52 371.32 259.94C373.62 255.36 376.04 250.85 378.58 246.40C381.12 241.95 383.76 237.56 386.54 233.26C389.32 228.96 392.22 224.74 395.24 220.62C398.26 216.50 401.43 212.47 404.69 208.53C407.95 204.59 411.33 200.75 414.80 197.01C418.27 193.26 421.83 189.61 425.49 186.06C429.15 182.51 432.91 179.05 436.75 175.71C440.59 172.37 444.53 169.15 448.52 166.00C452.51 162.85 456.58 159.81 460.70 156.84C464.82 153.87 469.00 150.98 473.23 148.18C477.47 145.38 481.76 142.69 486.11 140.07C490.46 137.45 494.85 134.91 499.31 132.48C503.77 130.05 508.28 127.70 512.85 125.48C517.42 123.26 522.06 121.14 526.74 119.14C531.42 117.14 536.15 115.23 540.93 113.46C545.71 111.69 550.55 110.04 555.43 108.52C560.30 107.00 565.22 105.59 570.18 104.33C575.13 103.07 580.13 101.92 585.16 100.96C590.19 100.00 595.26 99.24 600.34 98.59C605.42 97.94 611.62 97.41 615.65 97.08C619.68 96.75 623.02 96.68 624.50 96.60"/>
+      <path d="M945.12 520.34C944.08 522.73 941.10 529.95 938.88 534.66C936.66 539.37 934.30 544.03 931.81 548.60C929.32 553.17 926.66 557.66 923.92 562.08C921.17 566.50 918.31 570.85 915.34 575.13C912.37 579.41 909.30 583.62 906.12 587.74C902.94 591.86 899.67 595.91 896.29 599.87C892.91 603.83 889.44 607.71 885.86 611.49C882.28 615.27 878.60 618.95 874.83 622.54C871.06 626.13 867.19 629.62 863.23 633.01C859.27 636.39 855.23 639.68 851.10 642.85C846.97 646.02 842.75 649.08 838.46 652.02C834.17 654.96 829.79 657.80 825.35 660.52C820.91 663.24 816.39 665.83 811.82 668.32C807.25 670.81 802.61 673.19 797.92 675.45C793.23 677.71 788.49 679.88 783.68 681.88C778.87 683.88 773.46 685.90 769.08 687.44C764.70 688.98 759.34 690.51 757.39 691.13"/>
+    </svg>
+    <h1 class="title" aria-label="Parallax"><span aria-hidden="true" style="--k:1.5">P</span><span aria-hidden="true" style="--k:-3.0">A</span><span aria-hidden="true" style="--k:0.5">R</span><span aria-hidden="true" style="--k:1.5">A</span><span aria-hidden="true" style="--k:1.0">L</span><span aria-hidden="true" style="--k:-1.0">L</span><span aria-hidden="true" style="--k:-0.5">A</span><span aria-hidden="true" style="--k:-0.5">X</span></h1>
+  </div>
+
+  <div class="ui">
+    <nav class="nav" aria-label="Primary">
+      <a class="logo" href="#top" aria-label="KS home">KS</a>
+      <button class="menu" id="heroMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuDrawer">
+        <span class="menu-bar menu-bar--top" aria-hidden="true"></span>
+        <span class="menu-bar menu-bar--bot" aria-hidden="true"></span>
+      </button>
+    </nav>
+    <p class="copy copy--tl"><span class="ln"><span>Python developer</span></span><span class="ln"><span>AI &amp; ML · 2026.</span></span></p>
+    <p class="copy copy--tr"><span class="ln"><span>REST APIs,</span></span><span class="ln"><span>React apps,</span></span><span class="ln"><span>ML services.</span></span></p>
+    <div class="ctas">
+      <a class="btn" href="#featured"><span class="lbl">See project</span></a>
+      <a class="btn" href="#projects"><span class="lbl">View projects</span></a>
+    </div>
+    <p class="copy copy--bl"><span class="ln"><span>Kundan Singh</span></span><span class="ln"><span>Shekhawat.</span></span></p>
+    <a class="scroll-cue" href="#manifesto" aria-label="Scroll to portfolio overview">
+      <span>Scroll</span>
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M6 1v9M2.5 6.5L6 10l3.5-3.5"/>
+      </svg>
+    </a>
+    <p class="copy copy--br"><span class="ln"><span>Jaipur, India</span></span><span class="ln"><span>Open to remote</span></span></p>
+  </div>
+</section>
+
+<!-- Sentinel for sticky bar reveal -->
+<div id="heroSentinel" aria-hidden="true" style="position:absolute;top:72vh;left:0;width:1px;height:1px;pointer-events:none"></div>
+
+<!-- =====================================================================
+     FLOATING STICKY BAR (appears after hero)
+     ===================================================================== -->
+<header class="sticky-bar" id="stickyBar" aria-label="Section navigation">
+  <a class="sticky-logo" href="#top" aria-label="Back to top">KS</a>
+  <nav class="sticky-links" aria-label="Quick links">
+    <a href="#featured" data-nav="featured">Work</a>
+    <a href="#projects" data-nav="projects">Archive</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#experience" data-nav="experience">Log</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+  <button class="sticky-menu" id="stickyMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuDrawer">
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+  </button>
+</header>
+
+<!-- =====================================================================
+     FULL-SCREEN MENU DRAWER
+     ===================================================================== -->
+<div class="menu-drawer" id="menuDrawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
+  <div class="drawer-top">
+    <a class="drawer-brand" href="#top" data-drawer-link>
+      <strong>KS</strong>
+      <span>Kundan Singh Shekhawat</span>
+    </a>
+    <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Close menu">Close [Esc]</button>
+  </div>
+
+  <div class="drawer-grid">
+    <ul class="drawer-nav">
+      <li><a href="#manifesto" data-drawer-link><span class="drawer-num">01</span><span class="drawer-label">Manifesto</span><span class="drawer-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#featured" data-drawer-link><span class="drawer-num">02</span><span class="drawer-label">Featured Work</span><span class="drawer-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#projects" data-drawer-link><span class="drawer-num">03</span><span class="drawer-label">Project Archive</span><span class="drawer-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#about" data-drawer-link><span class="drawer-num">04</span><span class="drawer-label">About &amp; Stack</span><span class="drawer-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#experience" data-drawer-link><span class="drawer-num">05</span><span class="drawer-label">Experience</span><span class="drawer-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#contact" data-drawer-link><span class="drawer-num">06</span><span class="drawer-label">Contact</span><span class="drawer-arrow" aria-hidden="true">→</span></a></li>
+    </ul>
+
+    <div class="drawer-meta">
+      <div>
+        <span class="drawer-meta-label">Status</span>
+        Open to internships and full time roles, graduating 2027.
+      </div>
+      <div>
+        <span class="drawer-meta-label">Base</span>
+        Jaipur, India · Open to remote
+      </div>
+      <div>
+        <span class="drawer-meta-label">Direct</span>
+        <a href="mailto:kbtjodh@gmail.com">kbtjodh@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-foot">
+    <span>Parallax Edition · 2026</span>
+    <div class="drawer-links">
+      <a href="https://github.com/Kundan-Singh-Shekhawat" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/kundan-singh-shekhawat-ai/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF ↗</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- ===================================================================
+       01 — MANIFESTO / WORD-BY-WORD TAGLINE REVEAL
+       =================================================================== -->
+  <section class="band band--black" id="manifesto" aria-labelledby="manifesto-label">
+    <div class="wrap">
+      <div class="kicker" id="manifesto-label"><span class="kicker-dot" aria-hidden="true"></span><span>01 / Engineering Approach</span></div>
+      <p class="manifesto-copy" id="manifestoText">Build it, test it, ship it. REST APIs designed as clear contracts, React frontends that stay predictable, and machine learning models deployed to production.</p>
+
+      <div class="stats-row reveal">
+        <div class="stat-cell">
+          <span class="stat-num">04</span>
+          <span class="stat-label">Projects Built</span>
+          <span class="stat-sub">APIs, full stack scheduling, ML classification, and CLI tooling.</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num">93%</span>
+          <span class="stat-label">Model Accuracy</span>
+          <span class="stat-sub">Malicious Link Detector test score, up from a 72% keyword baseline.</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num">02</span>
+          <span class="stat-label">Internships &amp; Trainings</span>
+          <span class="stat-sub">Data Science &amp; ML with Gen AI internship and Ethical Hacking training.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       02 — FEATURED WORK (MALICIOUS LINK DETECTOR)
+       =================================================================== -->
+  <section class="band band--slate" id="featured" aria-labelledby="featured-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span><span>02 / Featured Case Study</span></div>
+          <h2 class="h2" id="featured-heading">Malicious Link Detector</h2>
+        </div>
+        <p class="sec-note">A containerized FastAPI inference service that turns offline URL classification into a reliable HTTP contract with configurable risk policy.</p>
+      </div>
+
+      <div class="featured-grid">
+        <div class="monograph-plate reveal">
+          <div class="plate-meta">
+            <span>Plate 01 · ML Inference API</span>
+            <span>Docker · AWS EC2</span>
+          </div>
+
+          <svg class="plate-svg" viewBox="0 0 640 400" fill="none" aria-label="Architectural diagram of URL classification threshold rings">
+            <rect width="640" height="400" fill="#000"/>
+            <!-- Orbital arcs echoing hero ring language -->
+            <path d="M52 288C52 132 172 34 328 34C484 34 588 134 588 288" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+            <path d="M104 288C104 162 200 84 324 84C448 84 536 164 536 288" stroke="rgba(255,255,255,.32)" stroke-width="1"/>
+            <path d="M164 288C164 196 232 140 322 140C412 140 478 196 478 288" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
+            <path id="simArc" d="M222 288C222 228 266 192 320 192C374 192 418 228 418 288" stroke="#fff" stroke-width="1.5"/>
+            <line x1="40" y1="288" x2="600" y2="288" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+            <!-- Axis ticks -->
+            <text x="52" y="312" fill="rgba(255,255,255,.58)" font-family="PX Mono, monospace" font-size="11">0.00</text>
+            <text x="298" y="312" fill="rgba(255,255,255,.58)" font-family="PX Mono, monospace" font-size="11">0.50</text>
+            <text x="556" y="312" fill="rgba(255,255,255,.58)" font-family="PX Mono, monospace" font-size="11">1.00</text>
+            <!-- Threshold marker line updated by slider -->
+            <line id="simLine" x1="360" y1="74" x2="360" y2="294" stroke="#fff" stroke-width="1.25" stroke-dasharray="4 4"/>
+            <rect id="simMarker" x="355" y="283" width="10" height="10" fill="#fff"/>
+            <!-- Sample probability markers (illustrative) -->
+            <circle cx="118" cy="288" r="4" fill="#fff" opacity="0.55"/>
+            <circle cx="332" cy="288" r="4" fill="#fff" opacity="0.78"/>
+            <circle cx="522" cy="288" r="4" fill="#fff"/>
+            <!-- Readout labels -->
+            <text x="52" y="352" fill="rgba(255,255,255,.64)" font-family="PX Mono, monospace" font-size="11">TEST ACCURACY: 93% (UP FROM 72% BASELINE)</text>
+            <text x="52" y="372" fill="rgba(255,255,255,.64)" font-family="PX Mono, monospace" font-size="11">PRECISION: 91%  ·  RECALL: 92%  ·  TF-IDF + LOGISTIC REGRESSION</text>
+            <text id="simSvgLabel" x="372" y="92" fill="#fff" font-family="PX Mono, monospace" font-size="12">CUTOFF 0.60</text>
+          </svg>
+
+          <!-- Interactive Threshold Policy Simulator (Concept Demo) -->
+          <div class="sim-box">
+            <div class="sim-head">
+              <span class="sim-tag">Interactive Policy Demo · Decision Threshold</span>
+              <span class="sim-badge" id="simPolicyBadge">BALANCED POLICY</span>
+            </div>
+            <div class="sim-controls">
+              <input type="range" min="0.30" max="0.90" step="0.05" value="0.60" class="sim-slider" id="simSlider" aria-label="Decision probability threshold">
+              <span class="sim-val" id="simVal">Threshold: 0.60</span>
+            </div>
+            <div class="sim-samples" id="simSamples">
+              <div class="sim-sample" data-score="0.14">
+                <span class="sim-sample-url">docs.example.org</span>
+                <div class="sim-sample-row"><span>p=0.14</span><span class="sim-decision">BENIGN</span></div>
+              </div>
+              <div class="sim-sample" data-score="0.54">
+                <span class="sim-sample-url">login-check.example</span>
+                <div class="sim-sample-row"><span>p=0.54</span><span class="sim-decision">BENIGN</span></div>
+              </div>
+              <div class="sim-sample" data-score="0.86">
+                <span class="sim-sample-url">verify-0x.example</span>
+                <div class="sim-sample-row"><span>p=0.86</span><span class="sim-decision is-malicious">MALICIOUS</span></div>
+              </div>
+            </div>
+            <p class="sim-note">Illustrative browser demo showing how separating model probability from threshold policy works in this API.</p>
+          </div>
+        </div>
+
+        <div class="featured-info reveal">
+          <span class="featured-idx">01 / FastAPI · scikit-learn · AWS EC2</span>
+          <h3 class="featured-title">URL scoring served as a predictable API.</h3>
+          <p class="featured-summary">A FastAPI service that accepts a URL, extracts features, and returns a malicious probability score and a benign or malicious decision.</p>
+
+          <div class="spec-block">
+            <span class="spec-label">Problem</span>
+            <p class="spec-text">Static keyword rules struggle to catch obfuscated phishing and malicious URLs, while offline models need a consistent serving schema and configurable decision thresholds to run reliably in production.</p>
+          </div>
+
+          <div class="spec-block">
+            <span class="spec-label">Solution</span>
+            <p class="spec-text">Built a containerized FastAPI inference service that loads the trained TF-IDF Logistic Regression model once at startup, persists feature names for schema consistency, and exposes a configurable probability threshold deployed on AWS EC2.</p>
+          </div>
+
+          <div class="spec-block">
+            <span class="spec-label">Key Details</span>
+            <ul class="feature-list">
+              <li>Loads the trained model once at startup for efficient inference</li>
+              <li>Persists feature names so training and serving schemas match</li>
+              <li>Configurable threshold separates model confidence from decision policy</li>
+              <li>93% accuracy, 91% precision, and 92% recall on the test set</li>
+              <li>Dockerized, deployed on AWS EC2, documented via Swagger UI</li>
+            </ul>
+          </div>
+
+          <div class="tag-row">
+            <span class="mono-tag">Python</span>
+            <span class="mono-tag">FastAPI</span>
+            <span class="mono-tag">scikit-learn</span>
+            <span class="mono-tag">Pandas</span>
+            <span class="mono-tag">Docker</span>
+            <span class="mono-tag">AWS EC2</span>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="ui-btn" data-open-project="malicious-link-detector">Open case study</button>
+            <a class="ui-btn ui-btn--ghost" href="https://github.com/Kundan-Singh-Shekhawat/malicious-link-detector" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       03 — PROJECT ARCHIVE / INDEX (PAPER BAND)
+       =================================================================== -->
+  <section class="band band--paper" id="projects" aria-labelledby="projects-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span><span>03 / Project Archive</span></div>
+          <h2 class="h2" id="projects-heading">Selected Work</h2>
+        </div>
+        <p class="sec-note">Four shipped builds spanning ML inference APIs, full stack scheduling software, behavioral classification, and terminal tooling.</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <div class="filter-group" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All (4)</button>
+          <button type="button" class="filter-btn" data-filter="ml" role="tab" aria-selected="false">ML &amp; AI (2)</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full Stack (1)</button>
+          <button type="button" class="filter-btn" data-filter="cli" role="tab" aria-selected="false">CLI (1)</button>
+        </div>
+        <span class="filter-count" id="filterCount">Showing 4 of 4 projects</span>
+      </div>
+
+      <div class="archive-grid" id="archiveGrid">
+        <!-- Project 01 -->
+        <article class="proj-card reveal" data-cat="ml">
+          <button type="button" class="proj-plate-btn" data-open-project="malicious-link-detector" aria-label="Inspect Malicious Link Detector case study">
+            <svg viewBox="0 0 640 400" fill="none" aria-hidden="true">
+              <rect width="640" height="400" fill="#000"/>
+              <path d="M90 360C90 198 190 92 320 92C450 92 550 198 550 360" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+              <path d="M160 360C160 232 230 154 320 154C410 154 480 232 480 360" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+              <path d="M236 360C236 272 272 224 320 224C368 224 404 272 404 360" stroke="#fff" stroke-width="1"/>
+              <line x1="40" y1="68" x2="600" y2="68" stroke="rgba(255,255,255,.2)"/>
+              <text x="40" y="50" fill="rgba(255,255,255,.72)" font-family="PX Mono, monospace" font-size="12">01 / ML INFERENCE API</text>
+              <text x="548" y="50" fill="#fff" font-family="PX Mono, monospace" font-size="12">93%</text>
+              <text x="40" y="346" fill="#fff" font-family="PX Sans, sans-serif" font-size="22">TF-IDF · LOGREG</text>
+            </svg>
+          </button>
+          <div class="proj-body">
+            <div class="proj-meta"><span>01 / ML Inference API</span><span>AWS EC2</span></div>
+            <h3 class="proj-title">Malicious Link Detector</h3>
+            <p class="proj-desc">A FastAPI service that accepts a URL, extracts features, and returns a malicious probability score and a benign or malicious decision.</p>
+            <div class="proj-tags">
+              <span class="paper-tag">Python</span>
+              <span class="paper-tag">FastAPI</span>
+              <span class="paper-tag">scikit-learn</span>
+              <span class="paper-tag">Docker</span>
+            </div>
+            <div class="proj-actions">
+              <button type="button" class="proj-link" data-open-project="malicious-link-detector">Read dossier →</button>
+              <a class="proj-link" href="https://github.com/Kundan-Singh-Shekhawat/malicious-link-detector" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="proj-card reveal" data-cat="fullstack">
+          <button type="button" class="proj-plate-btn" data-open-project="meeting-room-booking" aria-label="Inspect Meeting Room Booking System case study">
+            <svg viewBox="0 0 640 400" fill="none" aria-hidden="true">
+              <rect width="640" height="400" fill="#3a5462"/>
+              <line x1="40" y1="68" x2="600" y2="68" stroke="rgba(255,255,255,.28)"/>
+              <text x="40" y="50" fill="rgba(255,255,255,.85)" font-family="PX Mono, monospace" font-size="12">02 / FULL STACK WEB APP</text>
+              <text x="530" y="50" fill="#fff" font-family="PX Mono, monospace" font-size="12">PYTEST</text>
+              <!-- Clean scheduling slot grid -->
+              <rect x="64" y="122" width="144" height="42" stroke="rgba(255,255,255,.55)" fill="rgba(0,0,0,.35)"/>
+              <rect x="228" y="122" width="212" height="42" stroke="#fff" fill="#000"/>
+              <rect x="132" y="186" width="248" height="42" stroke="rgba(255,255,255,.55)" fill="rgba(0,0,0,.35)"/>
+              <rect x="400" y="186" width="176" height="42" stroke="rgba(255,255,255,.45)" stroke-dasharray="4 4"/>
+              <rect x="64" y="250" width="316" height="42" stroke="#fff" fill="#000"/>
+              <text x="244" y="147" fill="#fff" font-family="PX Mono, monospace" font-size="11">09:00–11:00 RESERVED</text>
+              <text x="80" y="275" fill="#fff" font-family="PX Mono, monospace" font-size="11">ENVELOPE: {"DATA", "ERROR"}</text>
+              <text x="40" y="346" fill="#fff" font-family="PX Sans, sans-serif" font-size="22">NO DOUBLE BOOKINGS</text>
+            </svg>
+          </button>
+          <div class="proj-body">
+            <div class="proj-meta"><span>02 / Full Stack Web App</span><span>Flask + React</span></div>
+            <h3 class="proj-title">Meeting Room Booking System</h3>
+            <p class="proj-desc">A Flask, SQLAlchemy, and React app to manage meeting rooms and book time slots with strict overlap prevention and automated pytest checks.</p>
+            <div class="proj-tags">
+              <span class="paper-tag">Python</span>
+              <span class="paper-tag">Flask</span>
+              <span class="paper-tag">SQLAlchemy</span>
+              <span class="paper-tag">React</span>
+            </div>
+            <div class="proj-actions">
+              <button type="button" class="proj-link" data-open-project="meeting-room-booking">Read dossier →</button>
+              <a class="proj-link" href="https://github.com/Kundan-Singh-Shekhawat/meeting-room-booking" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="proj-card reveal" data-cat="ml">
+          <button type="button" class="proj-plate-btn" data-open-project="web-interaction-bot-detector" aria-label="Inspect Web Interaction Bot Detector case study">
+            <svg viewBox="0 0 640 400" fill="none" aria-hidden="true">
+              <rect width="640" height="400" fill="#2d434f"/>
+              <line x1="40" y1="68" x2="600" y2="68" stroke="rgba(255,255,255,.26)"/>
+              <text x="40" y="50" fill="rgba(255,255,255,.85)" font-family="PX Mono, monospace" font-size="12">03 / MACHINE LEARNING</text>
+              <text x="514" y="50" fill="#fff" font-family="PX Mono, monospace" font-size="12">SESSION ML</text>
+              <!-- Two behavioral curves: human vs bot -->
+              <path d="M56 266C128 262 174 148 248 164C322 180 356 244 432 232C508 220 532 136 584 132" stroke="#fff" stroke-width="1.5"/>
+              <path d="M56 210L116 210L116 146L182 146L182 264L260 264L260 158L340 158L340 248L444 248L444 138L584 138" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-dasharray="4 4"/>
+              <line x1="56" y1="286" x2="584" y2="286" stroke="rgba(255,255,255,.22)"/>
+              <text x="40" y="346" fill="#fff" font-family="PX Sans, sans-serif" font-size="22">HUMAN / BOT CADENCE</text>
+            </svg>
+          </button>
+          <div class="proj-body">
+            <div class="proj-meta"><span>03 / Machine Learning</span><span>Behavioral</span></div>
+            <h3 class="proj-title">Web Interaction Bot Detector</h3>
+            <p class="proj-desc">A behavior based detector classifying web sessions as human or bot using event timing, duration, pages visited, and scroll activity.</p>
+            <div class="proj-tags">
+              <span class="paper-tag">Python</span>
+              <span class="paper-tag">scikit-learn</span>
+              <span class="paper-tag">Pandas</span>
+              <span class="paper-tag">NumPy</span>
+            </div>
+            <div class="proj-actions">
+              <button type="button" class="proj-link" data-open-project="web-interaction-bot-detector">Read dossier →</button>
+              <a class="proj-link" href="https://github.com/Kundan-Singh-Shekhawat/web-interaction-bot-detector" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="proj-card reveal" data-cat="cli">
+          <button type="button" class="proj-plate-btn" data-open-project="taskr" aria-label="Inspect taskr CLI case study">
+            <svg viewBox="0 0 640 400" fill="none" aria-hidden="true">
+              <rect width="640" height="400" fill="#000"/>
+              <line x1="40" y1="68" x2="600" y2="68" stroke="rgba(255,255,255,.22)"/>
+              <text x="40" y="50" fill="rgba(255,255,255,.72)" font-family="PX Mono, monospace" font-size="12">04 / COMMAND LINE TOOL</text>
+              <text x="540" y="50" fill="#fff" font-family="PX Mono, monospace" font-size="12">JSON</text>
+              <rect x="64" y="112" width="512" height="172" stroke="rgba(255,255,255,.35)"/>
+              <text x="90" y="152" fill="#fff" font-family="PX Mono, monospace" font-size="14">$ taskr add "Write pytest cases"</text>
+              <text x="90" y="186" fill="rgba(255,255,255,.68)" font-family="PX Mono, monospace" font-size="14">[x] 01  Design conflict service</text>
+              <text x="90" y="218" fill="rgba(255,255,255,.68)" font-family="PX Mono, monospace" font-size="14">[ ] 02  Write pytest cases</text>
+              <text x="90" y="254" fill="rgba(255,255,255,.45)" font-family="PX Mono, monospace" font-size="12">stored locally in tasks.json</text>
+              <text x="40" y="346" fill="#fff" font-family="PX Sans, sans-serif" font-size="22">TASKR TERMINAL</text>
+            </svg>
+          </button>
+          <div class="proj-body">
+            <div class="proj-meta"><span>04 / Command Line Tool</span><span>Python</span></div>
+            <h3 class="proj-title">taskr</h3>
+            <p class="proj-desc">A lightweight terminal task manager to add, list, complete, and delete tasks, persisted locally in a structured JSON file.</p>
+            <div class="proj-tags">
+              <span class="paper-tag">Python</span>
+              <span class="paper-tag">JSON</span>
+              <span class="paper-tag">CLI</span>
+            </div>
+            <div class="proj-actions">
+              <button type="button" class="proj-link" data-open-project="taskr">Read dossier →</button>
+              <a class="proj-link" href="https://github.com/Kundan-Singh-Shekhawat/taskr" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       04 — ABOUT & TECHNICAL MATRIX (SLATE BAND)
+       =================================================================== -->
+  <section class="band band--slate" id="about" aria-labelledby="about-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span><span>04 / Profile &amp; Stack</span></div>
+          <h2 class="h2" id="about-heading">Kundan Singh Shekhawat</h2>
+        </div>
+        <p class="sec-note">Focused on clean API design, modular code structure, automated testing, and shipping working software end to end.</p>
+      </div>
+
+      <div class="about-grid">
+        <figure class="portrait-frame reveal">
+          <div class="portrait-box">
+            <img src="images/profile.jpg" alt="Portrait of Kundan Singh Shekhawat, Python Full-Stack Developer" loading="lazy">
+          </div>
+          <figcaption class="portrait-cap">
+            <span>KS / 2026</span>
+            <span>B.Tech AI &amp; ML</span>
+          </figcaption>
+        </figure>
+
+        <div class="about-copy reveal">
+          <p class="about-lead">I build REST APIs, React frontends, and ML powered services that ship to production.</p>
+          <p class="about-bio">Python full stack developer and third year B.Tech student (Computer Science, AI &amp; ML) who builds REST APIs, React frontends, and database backed applications. Experienced in integrating trained machine learning models into production style services with FastAPI, Docker, and AWS EC2. Focused on clean API design, modular code structure, automated testing, and shipping working software end to end.</p>
+
+          <dl class="meta-strip">
+            <div class="meta-item">
+              <dt>Location</dt>
+              <dd>Jaipur, India · Open to remote</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Availability</dt>
+              <dd>Open to internships and full time roles, graduating 2027</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Primary Focus</dt>
+              <dd>Python Backend, FastAPI, Flask, React &amp; ML Serving</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Education</dt>
+              <dd>Jodhpur Institute of Engineering and Technology</dd>
+            </div>
+          </dl>
+
+          <div class="action-row">
+            <a class="ui-btn" href="resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume ↗</a>
+            <a class="ui-btn ui-btn--ghost" href="https://github.com/Kundan-Singh-Shekhawat" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="ui-btn ui-btn--ghost" href="https://www.linkedin.com/in/kundan-singh-shekhawat-ai/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-matrix reveal" aria-label="Technical skills by group">
+        <div class="skill-col">
+          <h3>Languages</h3>
+          <ul><li>Python</li><li>JavaScript (React / JSX)</li><li>C</li><li>C++</li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>Backend &amp; APIs</h3>
+          <ul><li>Flask</li><li>FastAPI</li><li>RESTful API Design</li><li>Uvicorn</li><li>Swagger / OpenAPI Docs</li><li>Service Layer Architecture</li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>Frontend</h3>
+          <ul><li>React</li><li>JSX Components</li><li>REST API Consumption</li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>Databases &amp; ORM</h3>
+          <ul><li>SQLite</li><li>SQLAlchemy</li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>AI Integration</h3>
+          <ul><li>Serving ML Models as APIs</li><li>Probability Thresholding</li><li>scikit-learn</li><li>TF-IDF &amp; Logistic Regression</li><li>Text Classification</li><li>Generative AI Fundamentals</li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>Data &amp; Libraries</h3>
+          <ul><li>Pandas</li><li>NumPy</li><li>Matplotlib</li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>Testing</h3>
+          <ul><li>pytest</li><li>Unit Testing of Business Logic</li></ul>
+        </div>
+        <div class="skill-col">
+          <h3>DevOps &amp; Tools</h3>
+          <ul><li>Docker</li><li>AWS EC2</li><li>Git</li><li>Linux</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       05 — EXPERIENCE, EDUCATION & CERTIFICATIONS (BLACK BAND)
+       =================================================================== -->
+  <section class="band band--black" id="experience" aria-labelledby="experience-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span><span>05 / Field Log</span></div>
+          <h2 class="h2" id="experience-heading">Experience &amp; Education</h2>
+        </div>
+        <p class="sec-note">Practical training, engineering coursework, and certifications across machine learning, security, and core programming.</p>
+      </div>
+
+      <div class="ledger-group reveal">
+        <div class="ledger-heading">Experience &amp; Training</div>
+        <div class="ledger-table">
+          <div class="ledger-row">
+            <div class="ledger-period">May 2026 – Aug 2026</div>
+            <div>
+              <h3 class="ledger-role">Data Science and Machine Learning with Gen AI, Intern</h3>
+              <p class="ledger-org">GRRAS Solutions Pvt. Ltd., Jaipur</p>
+              <ul class="ledger-notes">
+                <li>Completed a four month internship in Data Science and Machine Learning with Generative AI, awarded a Certificate of Internship with distinction.</li>
+                <li>Completed the assigned project on time, with performance noted by the company as exceeding expectations.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-period">Training</div>
+            <div>
+              <h3 class="ledger-role">Ethical Hacking Training</h3>
+              <p class="ledger-org">Internshala</p>
+              <ul class="ledger-notes">
+                <li>Completed the training program and was recognized as a Top Performer.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ledger-group reveal">
+        <div class="ledger-heading">Education</div>
+        <div class="ledger-table">
+          <div class="ledger-row">
+            <div class="ledger-period">Expected 2027</div>
+            <div>
+              <h3 class="ledger-role">Bachelor of Technology (B.Tech), Computer Science Engineering (AI &amp; ML)</h3>
+              <p class="ledger-org">Jodhpur Institute of Engineering and Technology, Jodhpur, Rajasthan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ledger-group reveal">
+        <div class="ledger-heading">Certifications &amp; Activities</div>
+        <div class="cert-grid">
+          <div class="cert-item"><span class="cert-num">01</span><p class="cert-text">Certificate of Internship, Data Science and Machine Learning with Gen AI, GRRAS Solutions Pvt. Ltd. (Sep 2026)</p></div>
+          <div class="cert-item"><span class="cert-num">02</span><p class="cert-text">Soft Skill Development, NPTEL (IIT Kharagpur), Jan–Mar 2025</p></div>
+          <div class="cert-item"><span class="cert-num">03</span><p class="cert-text">C Programming Certification, Infosys</p></div>
+          <div class="cert-item"><span class="cert-num">04</span><p class="cert-text">Hack-ito 2.0 Participation, GDSC JIET (Sep 2023)</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       06 — CONTACT & FOOTER (PAPER BAND)
+       =================================================================== -->
+  <section class="band band--paper" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="kicker"><span class="kicker-dot" aria-hidden="true"></span><span>06 / Contact</span></div>
+          <h2 class="contact-title" id="contact-heading">Let&apos;s build something reliable.</h2>
+          <p class="contact-copy">Open to internships and full time software engineering roles starting 2027. Reach out directly by email or leave a message with project details.</p>
+
+          <div class="direct-list">
+            <div class="direct-row">
+              <span class="direct-label">Email</span>
+              <span class="direct-val">
+                <a href="mailto:kbtjodh@gmail.com">kbtjodh@gmail.com</a>
+                <button type="button" class="copy-email-btn" id="copyEmailBtn">Copy</button>
+              </span>
+            </div>
+            <div class="direct-row">
+              <span class="direct-label">GitHub</span>
+              <span class="direct-val"><a href="https://github.com/Kundan-Singh-Shekhawat" target="_blank" rel="noopener noreferrer">Kundan-Singh-Shekhawat ↗</a></span>
+            </div>
+            <div class="direct-row">
+              <span class="direct-label">LinkedIn</span>
+              <span class="direct-val"><a href="https://www.linkedin.com/in/kundan-singh-shekhawat-ai/" target="_blank" rel="noopener noreferrer">kundan-singh-shekhawat-ai ↗</a></span>
+            </div>
+            <div class="direct-row">
+              <span class="direct-label">Resume</span>
+              <span class="direct-val"><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a></span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="field" id="fieldName">
+            <label for="cName">Name</label>
+            <input type="text" id="cName" name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Your full name">
+            <span class="field-err" id="errName" role="alert"></span>
+          </div>
+          <div class="field" id="fieldEmail">
+            <label for="cEmail">Email</label>
+            <input type="email" id="cEmail" name="email" autocomplete="email" required placeholder="you@company.com">
+            <span class="field-err" id="errEmail" role="alert"></span>
+          </div>
+          <div class="field" id="fieldMessage">
+            <label for="cMessage">Message</label>
+            <textarea id="cMessage" name="message" required minlength="10" maxlength="5000" placeholder="Tell me about the role, team, or project."></textarea>
+            <span class="field-err" id="errMessage" role="alert"></span>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="cWebsite">Website</label>
+            <input type="text" id="cWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="ui-btn" id="submitBtn">Send message</button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <footer class="colophon">
+        <span>Parallax Edition · © 2026 Kundan Singh Shekhawat</span>
+        <div class="colophon-links">
+          <a href="/">Main Portfolio</a>
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<!-- =====================================================================
+     PROJECT MONOGRAPH DRAWER (CASE STUDY DETAIL)
+     ===================================================================== -->
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"></div>
+<aside class="case-drawer" id="caseDrawer" role="dialog" aria-modal="true" aria-labelledby="caseTitle" aria-hidden="true" inert>
+  <div class="case-head">
+    <span class="case-kicker" id="caseKicker">01 / Case Study</span>
+    <button type="button" class="case-close" id="caseCloseBtn" aria-label="Close case study">Close [Esc]</button>
+  </div>
+  <div class="case-body" id="caseBody"></div>
+  <div class="case-foot">
+    <button type="button" class="case-nav-btn" id="casePrevBtn">← Prev</button>
+    <a class="case-nav-btn" id="caseGitBtn" href="#" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <button type="button" class="case-nav-btn" id="caseNextBtn">Next →</button>
+  </div>
+</aside>
+
+<!-- =====================================================================
+     1. HERO ENTRANCE TIMELINE (EXACT WAAPI)
+     ===================================================================== -->
+<script>
+(function(){
+  var root=document.documentElement;
+  if(!root.classList.contains("px-intro")) return;
+  var EXPO ="cubic-bezier(.16,1,.3,1)",
+      DRAW ="cubic-bezier(.62,.04,.22,1)",
+      PANEL="cubic-bezier(.77,0,.18,1)",
+      SOFT ="cubic-bezier(.25,1,.5,1)";
+  var narrow=matchMedia("(max-width:560px)").matches;
+  var S=narrow?.8:1;
+  var anims=[];
+  function $(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+  function add(el,kf,o){if(!el) return; o.fill="both";anims.push(el.animate(kf,o))}
+  function play(){
+    var paths=$(".rings path");
+    var delay=[560,480,400, 560,480,400, 100,160,220,280,340,400];
+    paths.forEach(function(p,i){
+      var L=p.getTotalLength();
+      add(p,[{strokeDasharray:"0px "+L+"px",strokeDashoffset:(-L/2)+"px"},
+             {strokeDasharray:L+"px "+L+"px",strokeDashoffset:"0px"}],
+          {duration:i>5?1350:1150,delay:delay[i]*(i>5?1:S),easing:DRAW});
+    });
+    $(".title span").forEach(function(s,i){
+      add(s,[{translate:"0 105%"},{translate:"0 0"}],{duration:1000,delay:200+i*38*S,easing:EXPO});
+    });
+    add(document.querySelector(".nav"),[{clipPath:"inset(0 50% 0 50%)"},{clipPath:"inset(0 0% 0 0%)"}],{duration:800,delay:450,easing:PANEL});
+    $(".logo,.menu").forEach(function(e,i){
+      add(e,[{opacity:0,translate:"0 35%"},{opacity:1,translate:"0 0"}],{duration:600,delay:780+i*70,easing:SOFT});
+    });
+    function lines(sel,start){
+      $(sel+" .ln>span").forEach(function(s,i){
+        add(s,[{translate:"0 105%"},{translate:"0 0"}],{duration:800,delay:start+i*70*S,easing:EXPO});
+      });
+    }
+    lines(".copy--tl",700); lines(".copy--tr",760);
+    $(".btn").forEach(function(b,i){
+      add(b,[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)"}],{duration:750,delay:950+i*90*S,easing:PANEL});
+    });
+    $(".lbl").forEach(function(l,i){
+      add(l,[{opacity:0,translate:"0 .45em"},{opacity:1,translate:"0 0"}],{duration:550,delay:1200+i*90*S,easing:SOFT});
+    });
+    lines(".copy--bl",1100); lines(".copy--br",1160);
+    add(document.querySelector(".scroll-cue"),[{opacity:0,translate:"0 8px"},{opacity:1,translate:"0 0"}],{duration:600,delay:1320,easing:SOFT});
+    clearTimeout(window.__pxFailsafe);
+    Promise.all(anims.map(function(a){return a.finished})).then(function(){
+      root.classList.remove("px-intro");
+      anims.forEach(function(a){a.cancel()});
+      anims.length=0;
+    });
+  }
+  var img=document.querySelector(".scene img");
+  var ready=Promise.all([document.fonts?document.fonts.ready:0, img&&img.decode?img.decode().catch(function(){}):0]);
+  var started=false;
+  function go(){ if(started) return; started=true; requestAnimationFrame(play); }
+  ready.then(go,go); setTimeout(go,1200);
+})();
+</script>
+
+<!-- =====================================================================
+     2. INTERACTIONS: PARALLAX, MENU, ARCHIVE, DRAWER, SIMULATOR, CONTACT
+     ===================================================================== -->
+<script>
+(function(){
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* --- Pointer parallax on hero rings & title (photo stays fixed) --- */
+  var stage = document.getElementById("top");
+  var ringsEl = document.querySelector(".rings");
+  var titleEl = document.querySelector(".title");
+  if(stage && ringsEl && titleEl && !reduceMotion){
+    var tx = 0, ty = 0, cx = 0, cy = 0, rafId = 0;
+    function stepParallax(){
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      ringsEl.style.transform = "translate3d(" + (cx * 7).toFixed(2) + "px," + (cy * 5).toFixed(2) + "px,0)";
+      titleEl.style.transform = "translate3d(" + (cx * -4).toFixed(2) + "px," + (cy * -2.5).toFixed(2) + "px,0)";
+      if(Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002){
+        rafId = requestAnimationFrame(stepParallax);
+      } else {
+        rafId = 0;
+      }
+    }
+    stage.addEventListener("pointermove", function(e){
+      if(e.pointerType !== "mouse") return;
+      var r = stage.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      if(!rafId) rafId = requestAnimationFrame(stepParallax);
+    });
+    stage.addEventListener("pointerleave", function(){
+      tx = 0; ty = 0;
+      if(!rafId) rafId = requestAnimationFrame(stepParallax);
+    });
+  }
+
+  /* --- Sticky bar reveal via IntersectionObserver --- */
+  var stickyBar = document.getElementById("stickyBar");
+  var heroSentinel = document.getElementById("heroSentinel");
+  if("IntersectionObserver" in window && heroSentinel && stickyBar){
+    var stickyObs = new IntersectionObserver(function(entries){
+      var show = !entries[0].isIntersecting && window.scrollY > 120;
+      stickyBar.classList.toggle("is-visible", show);
+    }, { threshold: 0 });
+    stickyObs.observe(heroSentinel);
+  }
+
+  /* --- Active section highlight --- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".sticky-links a[data-nav]"));
+  if("IntersectionObserver" in window && navLinks.length){
+    var secObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = entry.target.id;
+          navLinks.forEach(function(a){
+            a.classList.toggle("is-active", a.getAttribute("data-nav") === id);
+          });
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+    navLinks.forEach(function(a){
+      var el = document.getElementById(a.getAttribute("data-nav"));
+      if(el) secObs.observe(el);
+    });
+  }
+
+  /* --- One-shot scroll reveals --- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if("IntersectionObserver" in window && !reduceMotion){
+    var revObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-in");
+          revObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function(el){ revObs.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add("is-in"); });
+  }
+
+  /* --- Word-by-word tagline reveal (rAF-throttled) --- */
+  var mEl = document.getElementById("manifestoText");
+  if(mEl){
+    var words = mEl.textContent.trim().split(/\s+/);
+    mEl.textContent = "";
+    var wordSpans = words.map(function(w, i){
+      var sp = document.createElement("span");
+      sp.className = "manifesto-word";
+      sp.textContent = w;
+      mEl.appendChild(sp);
+      if(i < words.length - 1) mEl.appendChild(document.createTextNode(" "));
+      return sp;
+    });
+    if(reduceMotion){
+      wordSpans.forEach(function(s){ s.classList.add("is-lit"); });
+    } else {
+      var mTicking = false;
+      function updateManifesto(){
+        mTicking = false;
+        var rect = mEl.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        var start = vh * 0.88;
+        var end = vh * 0.30;
+        var progress = (start - rect.top) / Math.max(1, start - end);
+        var clamped = Math.max(0, Math.min(1, progress));
+        var litCount = Math.round(clamped * wordSpans.length);
+        wordSpans.forEach(function(s, idx){
+          s.classList.toggle("is-lit", idx < litCount);
+        });
+      }
+      window.addEventListener("scroll", function(){
+        if(!mTicking){
+          mTicking = true;
+          requestAnimationFrame(updateManifesto);
+        }
+      }, { passive: true });
+      updateManifesto();
+    }
+  }
+
+  /* --- Full-screen Menu Drawer --- */
+  var menuDrawer = document.getElementById("menuDrawer");
+  var heroMenuBtn = document.getElementById("heroMenuBtn");
+  var stickyMenuBtn = document.getElementById("stickyMenuBtn");
+  var drawerCloseBtn = document.getElementById("drawerCloseBtn");
+  var lastMenuTrigger = null;
+
+  function setMenuOpen(open, trigger){
+    if(open) lastMenuTrigger = trigger || document.activeElement;
+    menuDrawer.classList.toggle("is-open", open);
+    menuDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+    menuDrawer.inert = !open;
+    heroMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    stickyMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
+    if(open){
+      drawerCloseBtn.focus();
+    } else if(lastMenuTrigger && typeof lastMenuTrigger.focus === "function"){
+      lastMenuTrigger.focus();
+    }
+  }
+  heroMenuBtn.addEventListener("click", function(){ setMenuOpen(!menuDrawer.classList.contains("is-open"), heroMenuBtn); });
+  stickyMenuBtn.addEventListener("click", function(){ setMenuOpen(!menuDrawer.classList.contains("is-open"), stickyMenuBtn); });
+  drawerCloseBtn.addEventListener("click", function(){ setMenuOpen(false); });
+  Array.prototype.slice.call(menuDrawer.querySelectorAll("[data-drawer-link]")).forEach(function(a){
+    a.addEventListener("click", function(){ setMenuOpen(false); });
+  });
+
+  /* --- Interactive Threshold Simulator (Featured Project) --- */
+  var simSlider = document.getElementById("simSlider");
+  var simVal = document.getElementById("simVal");
+  var simSvgLabel = document.getElementById("simSvgLabel");
+  var simLine = document.getElementById("simLine");
+  var simMarker = document.getElementById("simMarker");
+  var simBadge = document.getElementById("simPolicyBadge");
+  var simSamples = Array.prototype.slice.call(document.querySelectorAll("#simSamples .sim-sample"));
+  if(simSlider){
+    function updateSim(){
+      var t = parseFloat(simSlider.value);
+      simVal.textContent = "Threshold: " + t.toFixed(2);
+      var x = 52 + t * (588 - 52);
+      simLine.setAttribute("x1", x.toFixed(1));
+      simLine.setAttribute("x2", x.toFixed(1));
+      simMarker.setAttribute("x", (x - 5).toFixed(1));
+      simSvgLabel.textContent = "CUTOFF " + t.toFixed(2);
+      simSvgLabel.setAttribute("x", (t > 0.72 ? x - 92 : x + 10).toFixed(1));
+      if(t <= 0.45){
+        simBadge.textContent = "STRICT POLICY";
+        simBadge.classList.add("is-block");
+      } else if(t >= 0.75){
+        simBadge.textContent = "LENIENT POLICY";
+        simBadge.classList.remove("is-block");
+      } else {
+        simBadge.textContent = "BALANCED POLICY";
+        simBadge.classList.remove("is-block");
+      }
+      simSamples.forEach(function(el){
+        var score = parseFloat(el.getAttribute("data-score"));
+        var d = el.querySelector(".sim-decision");
+        var mal = score >= t;
+        d.textContent = mal ? "MALICIOUS" : "BENIGN";
+        d.classList.toggle("is-malicious", mal);
+      });
+    }
+    simSlider.addEventListener("input", updateSim);
+    updateSim();
+  }
+
+  /* --- Project Archive Filtering --- */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#archiveGrid .proj-card"));
+  var filterCount = document.getElementById("filterCount");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var cat = btn.getAttribute("data-filter");
+      filterBtns.forEach(function(b){
+        var active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      var shown = 0;
+      cards.forEach(function(c){
+        var match = cat === "all" || c.getAttribute("data-cat") === cat;
+        c.classList.toggle("is-hidden", !match);
+        if(match) shown++;
+      });
+      filterCount.textContent = "Showing " + shown + " of " + cards.length + " projects";
+    });
+  });
+
+  /* --- Project Monograph Drawer (Real Data from projects.py) --- */
+  var PROJECTS = [
+    {
+      slug: "malicious-link-detector",
+      num: "01",
+      category: "ML Inference API",
+      title: "Malicious Link Detector",
+      summary: "A FastAPI service that accepts a URL, extracts features, and returns a malicious probability score and a benign or malicious decision.",
+      problem: "Static keyword rules struggle to catch obfuscated phishing and malicious URLs, while offline models need a consistent serving schema and configurable decision thresholds to run reliably in production.",
+      solution: "Built a containerized FastAPI inference service that loads the trained TF-IDF Logistic Regression model once at startup, persists feature names for schema consistency, and exposes a configurable probability threshold deployed on AWS EC2.",
+      features: [
+        "Loads the trained TF-IDF Logistic Regression model once at startup for efficient inference",
+        "Persists feature names so training and serving schemas stay consistent",
+        "Configurable decision threshold, separating model confidence from decision policy",
+        "Trained offline to 93% accuracy, 91% precision and 92% recall on the test set, up from a 72% accuracy keyword based baseline",
+        "Containerized with Docker, deployed on AWS EC2, interactive API docs via Swagger UI"
+      ],
+      stack: ["Python", "FastAPI", "scikit-learn", "Pandas", "Docker", "AWS EC2"],
+      github: "https://github.com/Kundan-Singh-Shekhawat/malicious-link-detector",
+      svg: '<svg viewBox="0 0 640 400" fill="none"><rect width="640" height="400" fill="#000"/><path d="M90 360C90 198 190 92 320 92C450 92 550 198 550 360" stroke="rgba(255,255,255,.3)" stroke-width="1"/><path d="M160 360C160 232 230 154 320 154C410 154 480 232 480 360" stroke="rgba(255,255,255,.55)" stroke-width="1"/><path d="M236 360C236 272 272 224 320 224C368 224 404 272 404 360" stroke="#fff" stroke-width="1"/><line x1="40" y1="68" x2="600" y2="68" stroke="rgba(255,255,255,.2)"/><text x="40" y="50" fill="rgba(255,255,255,.72)" font-family="PX Mono, monospace" font-size="12">01 / ML INFERENCE API</text><text x="548" y="50" fill="#fff" font-family="PX Mono, monospace" font-size="12">93%</text><text x="40" y="346" fill="#fff" font-family="PX Sans, sans-serif" font-size="22">TF-IDF · LOGREG</text></svg>'
+    },
+    {
+      slug: "meeting-room-booking",
+      num: "02",
+      category: "Full Stack Web App",
+      title: "Meeting Room Booking System",
+      summary: "A full stack application with a Flask and SQLAlchemy backend and React frontend to view and create meeting rooms and book time slots without double bookings or overlaps.",
+      problem: "Room scheduling requires strict overlap prevention and a predictable API response contract so the frontend can reliably display rooms, bookings, and conflict errors.",
+      solution: "Engineered a Flask and SQLAlchemy backend with time slot conflict rules isolated in a dedicated service layer, modular room and booking blueprints, a unified {data, error} JSON envelope for the React frontend, and automated pytest coverage.",
+      features: [
+        "REST endpoints with a unified {data, error} response envelope, giving the frontend one predictable place to parse results and errors",
+        "Time slot conflict logic isolated in a service layer, separate from Flask routing",
+        "Routes split into room and booking modules for testability and easy extension",
+        "Automated pytest tests covering the booking and conflict rules"
+      ],
+      stack: ["Python", "Flask", "SQLAlchemy", "SQLite", "React", "pytest", "REST APIs"],
+      github: "https://github.com/Kundan-Singh-Shekhawat/meeting-room-booking",
+      svg: '<svg viewBox="0 0 640 400" fill="none"><rect width="640" height="400" fill="#3a5462"/><line x1="40" y1="68" x2="600" y2="68" stroke="rgba(255,255,255,.28)"/><text x="40" y="50" fill="rgba(255,255,255,.85)" font-family="PX Mono, monospace" font-size="12">02 / FULL STACK WEB APP</text><text x="530" y="50" fill="#fff" font-family="PX Mono, monospace" font-size="12">PYTEST</text><rect x="64" y="122" width="144" height="42" stroke="rgba(255,255,255,.55)" fill="rgba(0,0,0,.35)"/><rect x="228" y="122" width="212" height="42" stroke="#fff" fill="#000"/><rect x="132" y="186" width="248" height="42" stroke="rgba(255,255,255,.55)" fill="rgba(0,0,0,.35)"/><rect x="400" y="186" width="176" height="42" stroke="rgba(255,255,255,.45)" stroke-dasharray="4 4"/><rect x="64" y="250" width="316" height="42" stroke="#fff" fill="#000"/><text x="244" y="147" fill="#fff" font-family="PX Mono, monospace" font-size="11">09:00–11:00 RESERVED</text><text x="80" y="275" fill="#fff" font-family="PX Mono, monospace" font-size="11">ENVELOPE: {"DATA", "ERROR"}</text><text x="40" y="346" fill="#fff" font-family="PX Sans, sans-serif" font-size="22">NO DOUBLE BOOKINGS</text></svg>'
+    },
+    {
+      slug: "web-interaction-bot-detector",
+      num: "03",
+      category: "Machine Learning",
+      title: "Web Interaction Bot Detector",
+      summary: "A behavior based detector that classifies web sessions as human or bot from interaction patterns such as event timing, session duration, pages visited, and mouse or scroll activity.",
+      problem: "Automated bots can spoof standard HTTP headers, requiring behavioral session analysis with adjustable risk tolerance to balance false positives and false negatives.",
+      solution: "Developed a machine learning classifier driven by behavioral interaction features and probability thresholding, evaluated against synthetic sessions including fast humans and stealthy bots.",
+      features: [
+        "Built around probability scores with an adjustable threshold, so the action taken (block, CAPTCHA, log) can follow risk tolerance",
+        "Synthetic sessions, including hard cases like fast humans and stealthy bots, used to test the trade off between false positives and false negatives"
+      ],
+      stack: ["Python", "scikit-learn", "Pandas", "NumPy"],
+      github: "https://github.com/Kundan-Singh-Shekhawat/web-interaction-bot-detector",
+      svg: '<svg viewBox="0 0 640 400" fill="none"><rect width="640" height="400" fill="#2d434f"/><line x1="40" y1="68" x2="600" y2="68" stroke="rgba(255,255,255,.26)"/><text x="40" y="50" fill="rgba(255,255,255,.85)" font-family="PX Mono, monospace" font-size="12">03 / MACHINE LEARNING</text><text x="514" y="50" fill="#fff" font-family="PX Mono, monospace" font-size="12">SESSION ML</text><path d="M56 266C128 262 174 148 248 164C322 180 356 244 432 232C508 220 532 136 584 132" stroke="#fff" stroke-width="1.5"/><path d="M56 210L116 210L116 146L182 146L182 264L260 264L260 158L340 158L340 248L444 248L444 138L584 138" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-dasharray="4 4"/><line x1="56" y1="286" x2="584" y2="286" stroke="rgba(255,255,255,.22)"/><text x="40" y="346" fill="#fff" font-family="PX Sans, sans-serif" font-size="22">HUMAN / BOT CADENCE</text></svg>'
+    },
+    {
+      slug: "taskr",
+      num: "04",
+      category: "Command Line Tool",
+      title: "taskr",
+      summary: "A terminal task manager to add, list, complete, and delete tasks, stored in a local JSON file.",
+      problem: "Developers working in the terminal need a lightweight way to manage daily tasks locally without external services.",
+      solution: "Built a Python CLI tool supporting add, list, complete, and delete commands backed by a local JSON file.",
+      features: [
+        "Add, list, complete, and delete tasks directly from the terminal",
+        "Persistent local task storage in a structured JSON file"
+      ],
+      stack: ["Python", "JSON"],
+      github: "https://github.com/Kundan-Singh-Shekhawat/taskr",
+      svg: '<svg viewBox="0 0 640 400" fill="none"><rect width="640" height="400" fill="#000"/><line x1="40" y1="68" x2="600" y2="68" stroke="rgba(255,255,255,.22)"/><text x="40" y="50" fill="rgba(255,255,255,.72)" font-family="PX Mono, monospace" font-size="12">04 / COMMAND LINE TOOL</text><text x="540" y="50" fill="#fff" font-family="PX Mono, monospace" font-size="12">JSON</text><rect x="64" y="112" width="512" height="172" stroke="rgba(255,255,255,.35)"/><text x="90" y="152" fill="#fff" font-family="PX Mono, monospace" font-size="14">$ taskr add "Write pytest cases"</text><text x="90" y="186" fill="rgba(255,255,255,.68)" font-family="PX Mono, monospace" font-size="14">[x] 01  Design conflict service</text><text x="90" y="218" fill="rgba(255,255,255,.68)" font-family="PX Mono, monospace" font-size="14">[ ] 02  Write pytest cases</text><text x="90" y="254" fill="rgba(255,255,255,.45)" font-family="PX Mono, monospace" font-size="12">stored locally in tasks.json</text><text x="40" y="346" fill="#fff" font-family="PX Sans, sans-serif" font-size="22">TASKR TERMINAL</text></svg>'
+    }
+  ];
+
+  var backdrop = document.getElementById("modalBackdrop");
+  var caseDrawer = document.getElementById("caseDrawer");
+  var caseKicker = document.getElementById("caseKicker");
+  var caseBody = document.getElementById("caseBody");
+  var caseGitBtn = document.getElementById("caseGitBtn");
+  var caseCloseBtn = document.getElementById("caseCloseBtn");
+  var casePrevBtn = document.getElementById("casePrevBtn");
+  var caseNextBtn = document.getElementById("caseNextBtn");
+  var currentIdx = 0;
+  var lastCaseTrigger = null;
+
+  function renderCase(idx){
+    currentIdx = (idx + PROJECTS.length) % PROJECTS.length;
+    var p = PROJECTS[currentIdx];
+    caseKicker.textContent = p.num + " / " + p.category;
+    caseGitBtn.href = p.github;
+
+    caseBody.innerHTML = "";
+    var h = document.createElement("h2");
+    h.className = "case-title";
+    h.id = "caseTitle";
+    h.textContent = p.title;
+    caseBody.appendChild(h);
+
+    var sum = document.createElement("p");
+    sum.className = "case-summary";
+    sum.textContent = p.summary;
+    caseBody.appendChild(sum);
+
+    var plate = document.createElement("div");
+    plate.className = "case-plate";
+    plate.innerHTML = p.svg;
+    caseBody.appendChild(plate);
+
+    [["Problem", p.problem], ["Solution", p.solution]].forEach(function(pair){
+      var blk = document.createElement("div");
+      blk.className = "spec-block";
+      var lbl = document.createElement("span");
+      lbl.className = "spec-label";
+      lbl.textContent = pair[0];
+      var txt = document.createElement("p");
+      txt.className = "spec-text";
+      txt.textContent = pair[1];
+      blk.appendChild(lbl);
+      blk.appendChild(txt);
+      caseBody.appendChild(blk);
+    });
+
+    var fblk = document.createElement("div");
+    fblk.className = "spec-block";
+    var flbl = document.createElement("span");
+    flbl.className = "spec-label";
+    flbl.textContent = "Highlights";
+    var ul = document.createElement("ul");
+    ul.className = "feature-list";
+    p.features.forEach(function(item){
+      var li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+    fblk.appendChild(flbl);
+    fblk.appendChild(ul);
+    caseBody.appendChild(fblk);
+
+    var tags = document.createElement("div");
+    tags.className = "tag-row";
+    p.stack.forEach(function(s){
+      var t = document.createElement("span");
+      t.className = "mono-tag";
+      t.textContent = s;
+      tags.appendChild(t);
+    });
+    caseBody.appendChild(tags);
+    caseDrawer.scrollTop = 0;
+  }
+
+  function openCase(slug, trigger){
+    var idx = PROJECTS.findIndex(function(p){ return p.slug === slug; });
+    if(idx === -1) return;
+    lastCaseTrigger = trigger || document.activeElement;
+    renderCase(idx);
+    backdrop.classList.add("is-open");
+    caseDrawer.classList.add("is-open");
+    backdrop.setAttribute("aria-hidden", "false");
+    caseDrawer.setAttribute("aria-hidden", "false");
+    caseDrawer.inert = false;
+    document.body.style.overflow = "hidden";
+    caseCloseBtn.focus();
+  }
+  function closeCase(){
+    backdrop.classList.remove("is-open");
+    caseDrawer.classList.remove("is-open");
+    backdrop.setAttribute("aria-hidden", "true");
+    caseDrawer.setAttribute("aria-hidden", "true");
+    caseDrawer.inert = true;
+    document.body.style.overflow = "";
+    if(lastCaseTrigger && typeof lastCaseTrigger.focus === "function"){
+      lastCaseTrigger.focus();
+    }
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-open-project]")).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      openCase(btn.getAttribute("data-open-project"), btn);
+    });
+  });
+  caseCloseBtn.addEventListener("click", closeCase);
+  backdrop.addEventListener("click", closeCase);
+  casePrevBtn.addEventListener("click", function(){ renderCase(currentIdx - 1); });
+  caseNextBtn.addEventListener("click", function(){ renderCase(currentIdx + 1); });
+
+  /* --- Escape closes active drawer --- */
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      if(caseDrawer.classList.contains("is-open")) closeCase();
+      else if(menuDrawer.classList.contains("is-open")) setMenuOpen(false);
+    }
+  });
+
+  /* --- Copy email button --- */
+  var copyBtn = document.getElementById("copyEmailBtn");
+  if(copyBtn){
+    copyBtn.addEventListener("click", function(){
+      var addr = "kbtjodh@gmail.com";
+      function done(){
+        copyBtn.textContent = "Copied";
+        setTimeout(function(){ copyBtn.textContent = "Copy"; }, 2200);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(addr).then(done, done);
+      } else {
+        done();
+      }
+    });
+  }
+
+  /* --- Contact form validation & FastAPI /api/contact wiring --- */
+  var form = document.getElementById("contactForm");
+  var submitBtn = document.getElementById("submitBtn");
+  var formStatus = document.getElementById("formStatus");
+  if(form){
+    function setFieldErr(fieldId, errId, msg){
+      var f = document.getElementById(fieldId);
+      var e = document.getElementById(errId);
+      f.classList.toggle("has-error", Boolean(msg));
+      e.textContent = msg || "";
+      var input = f.querySelector("input, textarea");
+      if(input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+    }
+    function setStatus(kind, text){
+      formStatus.className = "form-status is-visible " + kind;
+      formStatus.textContent = text;
+    }
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var name = document.getElementById("cName").value.trim();
+      var email = document.getElementById("cEmail").value.trim();
+      var message = document.getElementById("cMessage").value.trim();
+      var website = document.getElementById("cWebsite").value;
+      var ok = true;
+
+      if(name.length < 2){ setFieldErr("fieldName", "errName", "Please enter at least 2 characters."); ok = false; }
+      else setFieldErr("fieldName", "errName", "");
+
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setFieldErr("fieldEmail", "errEmail", "Please enter a valid email address."); ok = false; }
+      else setFieldErr("fieldEmail", "errEmail", "");
+
+      if(message.length < 10){ setFieldErr("fieldMessage", "errMessage", "Please enter at least 10 characters."); ok = false; }
+      else setFieldErr("fieldMessage", "errMessage", "");
+
+      if(!ok){
+        setStatus("is-err", "Please correct the highlighted fields.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      formStatus.className = "form-status";
+
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, email: email, message: message, website: website })
+      }).then(function(res){
+        if(!res.ok){
+          throw new Error("HTTP " + res.status);
+        }
+        return res.json();
+      }).then(function(){
+        form.reset();
+        setStatus("is-ok", "Message received. Thanks for reaching out.");
+      }).catch(function(){
+        setStatus("is-err", "Could not reach the server. Please email kbtjodh@gmail.com directly.");
+      }).finally(function(){
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send message";
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

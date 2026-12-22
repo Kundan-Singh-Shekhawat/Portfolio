@@ -6,3 +6,5 @@ __pycache__/
 *.db
 .DS_Store
 .vercel/
+node_modules/
+dist/

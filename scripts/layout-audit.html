@@ -1,0 +1,44 @@
+<!doctype html><html><head><title>Layout audit</title></head><body><pre id="results">Running…</pre><script>
+(async () => {
+  const results = [];
+  for (const width of [1440,1024,375]) {
+    const frame = document.createElement('iframe');
+    frame.style.cssText = 'position:absolute;left:-20000px;width:'+width+'px;height:900px;border:0';
+    frame.src = '/' + location.search;
+    const loaded = new Promise(resolve => frame.onload = resolve);
+    document.body.append(frame);
+    await loaded;
+    const doc = frame.contentDocument, win = frame.contentWindow;
+    await new Promise(resolve => win.requestAnimationFrame(resolve));
+    doc.documentElement.style.scrollBehavior = 'auto';
+    const overflow = doc.documentElement.scrollWidth > win.innerWidth;
+    const anchors = [];
+    for (const id of ['projects','about','experience','contact']) {
+      const link = doc.querySelector('#primary-nav a[href="#'+id+'"]');
+      link.click();
+      await new Promise(resolve => win.requestAnimationFrame(resolve));
+      const header = doc.querySelector('.site-header').getBoundingClientRect();
+      const heading = doc.querySelector('#'+id+' h2').getBoundingClientRect();
+      anchors.push(id+': '+(heading.top >= header.bottom ? 'clear' : 'overlap')+' ('+Math.round(heading.top-header.bottom)+'px)');
+    }
+    const about = [...doc.querySelectorAll('[data-about-copy]')].slice(0,3).map(p=>p.textContent.trim().replace(/\s+/g,' '));
+    const checks = [];
+    const clickText = (selector, text) => [...doc.querySelectorAll(selector)].find(el => el.textContent.trim() === text)?.click();
+    clickText('.command-chips button', 'done 2');
+    await new Promise(resolve => win.requestAnimationFrame(resolve));
+    checks.push('CLI done: '+doc.querySelector('.terminal [role="status"]').textContent);
+    clickText('.command-chips button', 'add Deploy app');
+    await new Promise(resolve => win.requestAnimationFrame(resolve));
+    checks.push('CLI add: '+doc.querySelector('.terminal [role="status"]').textContent);
+    clickText('button', 'Automated Bot');
+    await new Promise(resolve => win.requestAnimationFrame(resolve));
+    checks.push('Bot: '+doc.querySelector('.bullet-graph').getAttribute('aria-label'));
+    const focus = doc.querySelector('#contact-name');
+    focus.focus();
+    checks.push('Focus outline: '+win.getComputedStyle(focus).outlineStyle+' '+win.getComputedStyle(focus).outlineWidth);
+    results.push(width+'px overflow: '+overflow+'\n'+anchors.join('\n')+'\nAbout: '+about.join(' | ')+'\n'+checks.join(' | '));
+    frame.remove();
+  }
+  document.querySelector('#results').textContent = results.join('\n\n');
+})().catch(e=>document.querySelector('#results').textContent = String(e));
+</script></body></html>
