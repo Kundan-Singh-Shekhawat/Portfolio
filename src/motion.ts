@@ -2,7 +2,7 @@
 export function installPortfolioMotion() {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   let observer: IntersectionObserver | undefined;
-  const targets = [...document.querySelectorAll<HTMLElement>('.project-card')];
+  const targets = [...document.querySelectorAll<HTMLElement>('.portfolio-section h2, .project-card, .bio-layout, .skills-index')];
   function update() {
     observer?.disconnect();
     targets.forEach(target => target.classList.remove('motion-reveal'));

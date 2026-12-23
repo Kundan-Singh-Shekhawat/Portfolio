@@ -20,14 +20,13 @@ export function TaskTerminal() {
     setCommand('');
   }
   return <form className="terminal" onSubmit={e => {e.preventDefault();run(command)}}>
-    <p className="widget-label">taskr / Browser demo</p>
+    <h4>Task list</h4>
     <ol>{tasks.map((task,i) => <li key={i}>{i+1} · {task.done ? '✓' : '○'} {task.name}</li>)}</ol>
     <div className="command-chips">{['done 2', 'add Deploy app', 'list'].map(hint =>
       <button type="button" key={hint} onClick={() => run(hint)}>{hint}</button>)}</div>
     <p role="status">{message}</p>
     <label>$ <input aria-label="Task command" value={command} maxLength={80} placeholder="Type a command" autoComplete="off" onChange={e => setCommand(e.target.value)} />
-      <button className="glass-pill-secondary">Run</button>
+      <button className="run">Run</button>
     </label>
-    <p className="spec-strip">ZERO EXTERNAL DEPS · ATOMIC JSON PERSISTENCE<br />PYTEST SUITE</p>
   </form>;
 }

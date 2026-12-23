@@ -7,58 +7,29 @@
 }
 .cinematic .nav-inner {
   min-height:0; padding:6px; gap:8px; border-radius:40px; position:relative;
-  background:
-    linear-gradient(120deg,rgba(255,255,255,.06) 0%,transparent 30%,transparent 72%,rgba(178,34,34,.14) 100%),
-    var(--lg-fill-elevated,linear-gradient(155deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.05) 40%,rgba(14,7,9,.68) 100%)),
-    rgba(10,5,6,.86);
-  border:1px solid var(--lg-border,rgba(255,255,255,.19));
-  border-top-color:var(--lg-border-top,rgba(255,255,255,.44));
-  border-left-color:var(--lg-border-left,rgba(255,255,255,.28));
-  border-bottom-color:var(--lg-border-bottom,rgba(178,34,34,.30));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.42),
-    inset 0 10px 22px -12px rgba(255,255,255,.16),
-    inset 0 -1px 0 rgba(178,34,34,.24),
-    0 18px 44px -12px rgba(0,0,0,.72),
-    0 4px 14px rgba(0,0,0,.46);
-  -webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.04);
-  backdrop-filter:blur(26px) saturate(190%) brightness(1.04);
+  --smoked-glass:linear-gradient(160deg,rgba(255,242,240,.10),transparent 60%),rgba(27,17,21,.72);
+  background:var(--smoked-glass);
+  border:1px solid rgba(255,234,232,.20);
+  box-shadow:inset 0 1px 0 rgba(255,246,242,.12),0 8px 24px rgba(12,3,6,.32);
+  -webkit-backdrop-filter:blur(22px) saturate(70%);
+  backdrop-filter:blur(22px) saturate(70%);
 }
 .cinematic .nav-links a, .cinematic .nav-resume { border-radius:30px; min-height:44px; padding-inline:20px }
 .cinematic .nav-links a { border:1px solid transparent }
-.cinematic .nav-links a:hover {
-  color:#FFFFFF;
-  background:
-    linear-gradient(180deg,rgba(140,22,22,.36) 0%,rgba(54,10,12,.56) 100%),
-    rgba(18,6,8,.62);
-  border-color:rgba(255,255,255,.22);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.26);
+.cinematic .nav-links a:hover, .cinematic .nav-resume:hover {
+  background:rgba(255,242,242,.10);
+  color:#fff;
 }
 .cinematic .nav-links a[aria-current] {
-  background:
-    linear-gradient(180deg,rgba(178,34,34,.52) 0%,rgba(120,18,18,.68) 54%,rgba(62,8,10,.84) 100%),
-    rgba(18,5,6,.82);
-  color:#FFFFFF;
-  border-color:rgba(255,255,255,.32);
-  border-top-color:rgba(255,255,255,.52);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(178,34,34,.28),0 4px 14px -4px rgba(0,0,0,.56);
+  color:#fff;
+  background:rgba(255,226,231,.15);
+  border-color:rgba(255,231,234,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
 }
 .cinematic .nav-resume {
-  background:
-    var(--lg-fill-control,linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.04) 50%,rgba(20,10,12,.60) 100%)),
-    rgba(36,12,15,.80);
-  border-color:rgba(255,255,255,.34);
-  border-top-color:rgba(255,255,255,.58);
-  border-left-color:var(--lg-border-left,rgba(255,255,255,.28));
-  border-bottom-color:var(--lg-border-bottom,rgba(178,34,34,.30));
-  box-shadow:var(--lg-shadow-pill,inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(178,34,34,.24),0 8px 22px -8px rgba(0,0,0,.58));
-}
-.cinematic .nav-resume:hover {
-  border-color:#FFFFFF;
-  border-top-color:rgba(255,255,255,.80);
-  background:
-    var(--lg-fill-elevated,linear-gradient(155deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.05) 40%,rgba(14,7,9,.68) 100%)),
-    rgba(64,14,18,.84);
+  background:rgba(255,245,245,.06);
+  border-color:rgba(255,236,236,.18);
+  box-shadow:none;
 }
 .cinematic .hero {
   --edge:clamp(32px,4.4vw,90px);
@@ -108,7 +79,28 @@
 .cinematic .availability, .cinematic .work-info > span { color:#CFC9CB }
 .cinematic .hero-actions { margin-top:20px; text-shadow:none }
 .cinematic .hero-actions a { min-height:44px; border-radius:30px; padding-inline:16px }
-.cinematic .hero-actions .glass-pill-primary,
+/* Reflections hug the edges to leave a dark field behind the label. */
+.hero-actions .glass-pill-primary {
+  --ruby-core:#590d22;
+  --ruby-rim:#ec3658;
+  background:
+    radial-gradient(ellipse 34% 9% at 32% 4%,rgba(255,218,220,.88),transparent),
+    radial-gradient(ellipse 46% 11% at 64% 92%,var(--ruby-rim),transparent),
+    linear-gradient(180deg,#ab384c 0%,#7b1a30 16%,var(--ruby-core) 48%,#460818 73%,#95132f 90%,#ce294a 96%,#671128);
+  border:1px solid #bc5265;
+  border-top-color:#eaa1aa;
+  color:#fff;
+  box-shadow:inset 2px 0 3px rgba(255,192,201,.24),inset -2px -1px 3px rgba(255,119,143,.30),0 4px 9px rgba(32,2,10,.50);
+}
+.hero-actions .glass-pill-primary:hover {
+  --ruby-core:#72122b;
+  --ruby-rim:#ff6580;
+  border-color:#ef96a5;
+}
+.hero-actions .glass-pill-primary:active {
+  box-shadow:inset 0 2px 5px rgba(49,2,16,.65),0 1px 3px rgba(32,2,10,.40);
+}
+
 .cinematic .portfolio-section .glass-pill-primary {
   background:var(--lg-fill-accent,linear-gradient(180deg,#b82424 0%,#9b1b1b 54%,#6f1111 100%));
   border-color:rgba(255,255,255,.34);
@@ -117,7 +109,6 @@
   color:#FFFFFF;
   box-shadow:var(--lg-shadow-accent,inset 0 1.5px 1px rgba(255,255,255,.52),inset 0 -2px 4px rgba(56,6,6,.38),0 10px 26px -8px rgba(178,34,34,.52),0 4px 12px rgba(0,0,0,.54));
 }
-.cinematic .hero-actions .glass-pill-primary:hover,
 .cinematic .portfolio-section .glass-pill-primary:hover {
   background:var(--lg-fill-accent-hover,linear-gradient(180deg,#d02b2b 0%,#b22222 54%,#821515 100%));
   border-color:rgba(255,255,255,.58);
@@ -196,15 +187,9 @@
   .cinematic .nav-inner { padding-left:20px }
   .cinematic .nav-links {
     border-radius:18px; top:calc(100% + 5px); max-height:65svh; overflow:auto;
-    background:
-      var(--lg-fill-elevated,linear-gradient(155deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.05) 40%,rgba(14,7,9,.68) 100%)),
-      rgba(10,5,6,.94);
-    border:1px solid var(--lg-border,rgba(255,255,255,.19));
-    border-top-color:var(--lg-border-top,rgba(255,255,255,.44));
-    border-bottom-color:var(--lg-border-bottom,rgba(178,34,34,.30));
-    -webkit-backdrop-filter:blur(28px) saturate(190%) brightness(1.03);
-    backdrop-filter:blur(28px) saturate(190%) brightness(1.03);
-    box-shadow:var(--lg-shadow-card,inset 0 1px 0 rgba(255,255,255,.38),inset 0 12px 28px -14px rgba(255,255,255,.14),inset 0 -1px 0 rgba(178,34,34,.22),0 18px 42px -14px rgba(0,0,0,.68),0 4px 14px rgba(0,0,0,.44));
+    background:var(--smoked-glass),#24181c;
+    border:1px solid rgba(255,234,232,.20);
+    box-shadow:0 8px 24px rgba(12,3,6,.32);
   }
   .cinematic .menu-toggle {
     border-radius:30px;
